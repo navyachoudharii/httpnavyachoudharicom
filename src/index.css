@@ -308,6 +308,27 @@
   }
 }
 
+/* Receipt print animation - slides up from bottom */
+@keyframes receipt-print {
+  0% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-receipt-print {
+  animation: receipt-print 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Receipt modal styling */
+.receipt-modal {
+  background: transparent !important;
+}
+
 /* Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
