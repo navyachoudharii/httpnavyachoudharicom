@@ -2,8 +2,8 @@ import logoGrapevine from "@/assets/logo-grapevine.png";
 import logoFaff from "@/assets/logo-faff.png";
 import logoSnacc from "@/assets/logo-snacc.png";
 import logoArmoriq from "@/assets/logo-armoriq.png";
-import logoRunable from "@/assets/logo-runable.png";
 import logoOtter from "@/assets/logo-otter.png";
+import logoNimhans from "@/assets/logo-nimhans.png";
 
 const ExperienceSection = () => {
   const companies = [
@@ -11,8 +11,8 @@ const ExperienceSection = () => {
     { name: "Faff", logo: logoFaff },
     { name: "Snacc", logo: logoSnacc },
     { name: "Armoriq", logo: logoArmoriq },
-    { name: "Runable", logo: logoRunable },
     { name: "Otter", logo: logoOtter },
+    { name: "NIMHANS", logo: logoNimhans },
   ];
 
   return (
