@@ -15,9 +15,8 @@ const Navigation = () => {
   }, []);
 
   const navLinks = [
-    { name: "About", href: "#about" },
     { name: "Work", href: "#work" },
-    { name: "Services", href: "#services" },
+    { name: "About", href: "#about" },
     { name: "Contact", href: "#contact" },
   ];
 
@@ -31,26 +30,26 @@ const Navigation = () => {
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? "bg-background/80 backdrop-blur-lg border-b border-border"
+          ? "bg-background/90 backdrop-blur-lg border-b border-border"
           : "bg-transparent"
       }`}
     >
-      <div className="container-custom px-4">
-        <div className="flex items-center justify-between h-16">
+      <div className="container-custom px-6 md:px-12">
+        <div className="flex items-center justify-between h-20">
           {/* Logo */}
           <a
             href="#"
-            className="text-xl font-bold text-foreground hover:text-primary transition-colors"
+            className="text-lg font-black text-foreground hover:text-primary transition-colors tracking-tight"
             onClick={(e) => {
               e.preventDefault();
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
           >
-            Navya
+            NACHO <span className="text-muted-foreground font-medium">/</span> <span className="font-medium text-muted-foreground">NAVYA</span>
           </a>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden md:flex items-center gap-10">
             {navLinks.map((link) => (
               <button
                 key={link.name}
@@ -60,8 +59,8 @@ const Navigation = () => {
                 {link.name}
               </button>
             ))}
-            <Button size="sm" onClick={() => scrollToSection("#contact")}>
-              Hire Me
+            <Button size="sm" onClick={() => scrollToSection("#contact")} className="font-semibold">
+              Let's Talk
             </Button>
           </div>
 
@@ -80,23 +79,23 @@ const Navigation = () => {
 
         {/* Mobile Menu */}
         {isMobileMenuOpen && (
-          <div className="md:hidden py-4 border-t border-border bg-background/95 backdrop-blur-lg">
+          <div className="md:hidden py-6 border-t border-border bg-background/95 backdrop-blur-lg">
             <div className="flex flex-col gap-2">
               {navLinks.map((link) => (
                 <button
                   key={link.name}
                   onClick={() => scrollToSection(link.href)}
-                  className="text-left px-4 py-3 text-foreground hover:text-primary hover:bg-muted rounded-lg transition-colors"
+                  className="text-left px-4 py-3 text-foreground hover:text-primary hover:bg-muted rounded-xl transition-colors font-medium"
                 >
                   {link.name}
                 </button>
               ))}
-              <div className="px-4 pt-2">
+              <div className="px-4 pt-4">
                 <Button
-                  className="w-full"
+                  className="w-full font-semibold"
                   onClick={() => scrollToSection("#contact")}
                 >
-                  Hire Me
+                  Let's Talk
                 </Button>
               </div>
             </div>
