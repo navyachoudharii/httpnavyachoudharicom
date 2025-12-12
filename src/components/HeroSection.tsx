@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { ArrowDown, Sparkles, Crown, Zap } from "lucide-react";
+import { ArrowDown, Zap } from "lucide-react";
 import navyaPhoto from "@/assets/navya-photo.png";
 
 const HeroSection = () => {
@@ -28,15 +28,13 @@ const HeroSection = () => {
               alt="Navya Choudhari" 
               className="relative w-40 h-40 sm:w-48 sm:h-48 rounded-full object-cover border-4 border-background shadow-2xl"
             />
-            <div className="absolute -bottom-2 -right-2 text-3xl animate-bounce">👑</div>
+            
           </div>
         </div>
 
-        {/* Crown Badge */}
-        <div className="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-full border border-primary/30 bg-primary/10 animate-bounce-slow">
-          <Crown className="w-4 h-4 text-secondary" />
-          <span className="text-sm font-medium text-foreground/80">Growth Person Extraordinaire</span>
-          <Sparkles className="w-4 h-4 text-neon-cyan" />
+        {/* Badge */}
+        <div className="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-full border border-primary/30 bg-primary/10">
+          <span className="text-sm font-medium text-foreground/80">Metrics Move When I Do</span>
         </div>
 
         {/* Main Heading */}
@@ -58,7 +56,7 @@ const HeroSection = () => {
         </p>
 
         <p className="text-base text-foreground/70 max-w-2xl mx-auto mb-8">
-          20 y/o turning my neurodivergent brain into an <span className="text-primary font-semibold">unfair advantage</span> 🧠💥
+          20 y/o turning my neurodivergent brain into an <span className="text-primary font-semibold">unfair advantage</span>
         </p>
 
         {/* CTAs */}
@@ -76,7 +74,7 @@ const HeroSection = () => {
         {/* Stats */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-3xl mx-auto">
           {[
-            { number: "50+", label: "Influencer Deals", emoji: "🤝" },
+            { number: "3K+", label: "Influencer Deals", emoji: "🤝" },
             { number: "$3", label: "CPM Achieved", emoji: "💰" },
             { number: "22%", label: "Engagement Boost", emoji: "📈" },
             { number: "1.5K", label: "Organic Users", emoji: "🚀" },

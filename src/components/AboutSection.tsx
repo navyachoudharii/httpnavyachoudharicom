@@ -1,4 +1,4 @@
-import { Brain, Zap, Heart, Flame, Sparkles } from "lucide-react";
+import { Zap, Heart, Eye, Target } from "lucide-react";
 
 const AboutSection = () => {
   const superpowers = [
@@ -6,25 +6,25 @@ const AboutSection = () => {
       icon: Zap,
       title: "Hyperfocus Mode",
       description: "When I lock in, I go DEEP. Complex experiments? Done in hours, not days.",
-      color: "text-neon-yellow",
+      color: "text-primary",
     },
     {
-      icon: Brain,
-      title: "Fast Connections",
-      description: "My brain sees patterns others miss. Growth hacks? They come naturally.",
-      color: "text-neon-cyan",
+      icon: Eye,
+      title: "Pattern Recognition",
+      description: "I see patterns others miss. Growth opportunities become clear to me quickly.",
+      color: "text-secondary",
     },
     {
       icon: Heart,
-      title: "Raw Empathy",
-      description: "I feel what users feel. That intensity? It makes me a better marketer.",
-      color: "text-neon-pink",
+      title: "Deep Empathy",
+      description: "I feel what users feel. That intensity makes me a better marketer.",
+      color: "text-accent",
     },
     {
-      icon: Flame,
+      icon: Target,
       title: "Relentless Drive",
-      description: "Rejection? I've built resilience. I iterate faster, fail forward, keep going.",
-      color: "text-neon-orange",
+      description: "I've built resilience. I iterate faster, fail forward, keep going.",
+      color: "text-primary",
     },
   ];
 
@@ -38,7 +38,7 @@ const AboutSection = () => {
         <div className="text-center mb-16">
           <span className="text-sm uppercase tracking-widest text-muted-foreground mb-4 block">Who is NACHO?</span>
           <h2 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold mb-6">
-            I wear my <span className="gradient-text">chaos</span> as a crown
+            Seeing signal early and <span className="gradient-text">acting fast</span>
           </h2>
         </div>
 
@@ -46,24 +46,19 @@ const AboutSection = () => {
         <div className="grid lg:grid-cols-2 gap-12 items-center mb-20">
           <div className="space-y-6">
             <p className="text-xl text-foreground/90 leading-relaxed">
-              I'm <span className="text-primary font-semibold">20 years old</span>, studying Economics & Psychology at Christ University, 
-              Bangalore. And yeah, I have <span className="text-neon-cyan font-semibold">ADHD</span> and{" "}
-              <span className="text-neon-pink font-semibold">BPD</span>.
+              I am a <span className="text-primary font-semibold">20-year-old</span> student of Economics and Psychology at Christ University, 
+              Bangalore. I also have <span className="text-secondary font-semibold">ADHD</span> and{" "}
+              <span className="text-accent font-semibold">BPD</span>.
             </p>
             <p className="text-lg text-foreground/80 leading-relaxed">
-              For a long time, I thought my brain was broken. Too fast. Too intense. Too much.
-              Then I realized: <span className="italic">that's the whole point.</span>
+              For years, I believed my mind was too fast and too intense. Over time, I learned that these traits are not limitations. They are strengths.
             </p>
             <p className="text-lg text-foreground/80 leading-relaxed">
-              My neurodivergent brain doesn't just think outside the box — 
-              <span className="font-semibold text-secondary"> it doesn't even see the box</span>. 
-              I process information at lightspeed, connect dots that seem invisible, 
-              and bring an intensity to everything I do.
+              My neurodivergent thinking helps me process information quickly, identify patterns others miss, and approach problems with originality and focus.
             </p>
-            <div className="flex items-center gap-2 text-lg">
-              <Sparkles className="w-5 h-5 text-neon-yellow" />
-              <span className="font-medium">That's not a bug. That's my <span className="gradient-text font-bold">unfair advantage</span>.</span>
-            </div>
+            <p className="text-lg text-foreground/80 leading-relaxed">
+              It is not a flaw. <span className="font-semibold text-primary">It is my advantage.</span>
+            </p>
           </div>
 
           {/* Visual Element */}
@@ -71,7 +66,7 @@ const AboutSection = () => {
             <div className="gradient-border p-8 glow-pink">
               <div className="text-center">
                 <h3 className="font-display text-2xl font-bold mb-4 gradient-text">
-                  How I Think Different
+                  How my brain works?
                 </h3>
                 <ul className="text-left space-y-3 text-foreground/80">
                   <li className="flex items-start gap-2">
