@@ -16,6 +16,7 @@ export default {
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
         display: ['Inter', 'system-ui', 'sans-serif'],
+        mono: ['Space Mono', 'Courier New', 'monospace'],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -61,6 +62,11 @@ export default {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
+        marquee: {
+          DEFAULT: "hsl(var(--marquee))",
+          foreground: "hsl(var(--marquee-foreground))",
+        },
+        "receipts-bg": "hsl(var(--receipts-bg))",
       },
       borderRadius: {
         lg: "var(--radius)",
