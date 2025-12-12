@@ -46,12 +46,8 @@ const HeroSection = () => {
         </p>
 
         {/* Tagline */}
-        <p className="text-2xl sm:text-3xl md:text-4xl text-foreground mb-4 font-display font-bold">
-          Hire me before your <span className="text-neon-cyan">competitor</span> does.
-        </p>
-
-        <p className="text-base text-foreground/70 max-w-2xl mx-auto mb-8">
-          20 y/o turning my neurodivergent brain into an <span className="text-primary font-semibold">unfair advantage</span>
+        <p className="text-2xl sm:text-3xl md:text-4xl text-foreground mb-8 font-display font-bold">
+          20 y/o turning my neurodivergent brain into an <span className="text-primary">unfair advantage</span>
         </p>
 
         {/* CTAs */}
