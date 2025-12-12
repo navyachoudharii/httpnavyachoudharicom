@@ -68,6 +68,10 @@ export default {
         },
         "receipts-bg": "hsl(var(--receipts-bg))",
         neon: "hsl(var(--neon))",
+        footer: {
+          DEFAULT: "hsl(var(--footer))",
+          foreground: "hsl(var(--footer-foreground))",
+        },
       },
       borderRadius: {
         lg: "var(--radius)",

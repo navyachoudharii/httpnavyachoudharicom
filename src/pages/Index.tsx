@@ -2,8 +2,7 @@ import Navigation from "@/components/Navigation";
 import HeroSection from "@/components/HeroSection";
 import ChaosMarquee from "@/components/ChaosMarquee";
 import WorkSection from "@/components/WorkSection";
-import AboutSection from "@/components/AboutSection";
-import ContactSection from "@/components/ContactSection";
+import SocialProofSection from "@/components/SocialProofSection";
 import Footer from "@/components/Footer";
 
 const Index = () => {
@@ -13,8 +12,7 @@ const Index = () => {
       <HeroSection />
       <ChaosMarquee />
       <WorkSection />
-      <AboutSection />
-      <ContactSection />
+      <SocialProofSection />
       <Footer />
     </main>
   );
