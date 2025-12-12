@@ -47,7 +47,7 @@ const Navigation = () => {
             }}
           >
             <Sparkles className="w-5 h-5 text-primary" />
-            <span>navya</span>
+            <span>NACHO</span>
           </a>
 
           {/* Desktop Navigation */}
