@@ -1,4 +1,4 @@
-import { Mail, Linkedin, Twitter } from "lucide-react";
+import { Mail, Linkedin, Twitter, ArrowRight } from "lucide-react";
 
 const Footer = () => {
   const stickers = [
@@ -46,9 +46,11 @@ const Footer = () => {
 
         <a
           href="mailto:hello@navyachoudhari.com"
-          className="inline-block chaos-cta text-base px-10 py-4 font-bold rounded-full mb-10"
+          className="group inline-flex items-center gap-3 bg-neon text-black text-base px-10 py-4 font-bold rounded-full mb-10 hover:bg-neon/90 hover:scale-105 transition-all shadow-[0_0_30px_rgba(0,255,136,0.4)]"
         >
-          SHOOT ME AN EMAIL →
+          <Mail className="w-5 h-5" />
+          SHOOT ME AN EMAIL
+          <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
         </a>
 
         {/* Social Links */}
