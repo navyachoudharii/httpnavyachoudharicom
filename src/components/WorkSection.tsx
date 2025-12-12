@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Dialog, DialogContent, DialogClose } from "@/components/ui/dialog";
-import { X } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 const receipts = [
   {
@@ -114,9 +114,10 @@ const WorkSection = () => {
                   </div>
                   <button 
                     onClick={() => setSelectedReceipt(receipt)}
-                    className="font-mono text-xs text-muted-foreground hover:text-primary transition-colors uppercase tracking-wider"
+                    className="group/btn font-mono text-xs bg-primary text-primary-foreground hover:bg-primary/90 transition-all uppercase tracking-wider px-4 py-2 mt-2 flex items-center gap-2"
                   >
-                    [ VIEW CASE STUDY ]
+                    VIEW CASE STUDY
+                    <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
                   </button>
                 </div>
               </div>
