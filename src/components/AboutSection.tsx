@@ -47,8 +47,7 @@ const AboutSection = () => {
           <div className="space-y-6">
             <p className="text-xl text-foreground/90 leading-relaxed">
               I am a <span className="text-primary font-semibold">20-year-old</span> student of Economics and Psychology at Christ University, 
-              Bangalore. I also have <span className="text-secondary font-semibold">ADHD</span> and{" "}
-              <span className="text-accent font-semibold">BPD</span>.
+              Bangalore. I also have <span className="text-primary font-semibold">ADHD</span>.
             </p>
             <p className="text-lg text-foreground/80 leading-relaxed">
               For years, I believed my mind was too fast and too intense. Over time, I learned that these traits are not limitations. They are strengths.
