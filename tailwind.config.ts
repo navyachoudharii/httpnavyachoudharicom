@@ -15,7 +15,7 @@ export default {
     extend: {
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
-        display: ['Inter', 'system-ui', 'sans-serif'],
+        display: ['Syne', 'Inter', 'system-ui', 'sans-serif'],
         mono: ['Space Mono', 'Courier New', 'monospace'],
       },
       colors: {
@@ -67,6 +67,7 @@ export default {
           foreground: "hsl(var(--marquee-foreground))",
         },
         "receipts-bg": "hsl(var(--receipts-bg))",
+        neon: "hsl(var(--neon))",
       },
       borderRadius: {
         lg: "var(--radius)",

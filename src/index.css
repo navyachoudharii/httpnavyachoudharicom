@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -43,6 +43,9 @@
     /* Receipts section background */
     --receipts-bg: 30 10% 94%;
 
+    /* Neon green for CTA hover */
+    --neon: 120 100% 50%;
+
     --sidebar-background: 30 10% 96%;
     --sidebar-foreground: 30 5% 10%;
     --sidebar-primary: 24 95% 53%;
@@ -85,6 +88,80 @@
     z-index: 0;
     pointer-events: none;
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  }
+
+  /* Graph paper background */
+  .graph-paper-bg {
+    background-image: 
+      linear-gradient(hsl(var(--border) / 0.3) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--border) / 0.3) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  /* Hero headline - massive and bold */
+  .hero-headline {
+    font-family: 'Syne', 'Inter', sans-serif;
+    font-size: clamp(3rem, 10vw, 6rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: hsl(var(--foreground));
+  }
+
+  /* Glitch text effect */
+  .glitch-text {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+  }
+
+  .glitch-text::before,
+  .glitch-text::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+  }
+
+  .glitch-text::before {
+    color: #ff0000;
+    z-index: -1;
+  }
+
+  .glitch-text::after {
+    color: #0000ff;
+    z-index: -1;
+  }
+
+  .glitch-text:hover::before {
+    opacity: 0.8;
+    animation: glitch-1 0.3s ease-out;
+  }
+
+  .glitch-text:hover::after {
+    opacity: 0.8;
+    animation: glitch-2 0.3s ease-out;
+  }
+
+  .glitch-text:hover {
+    animation: glitch-jitter 0.3s ease-out;
+  }
+
+  /* Chaos CTA button */
+  .chaos-cta {
+    @apply bg-foreground text-background border-2 border-foreground;
+    transition: all 0.2s ease-out;
+  }
+
+  .chaos-cta:hover {
+    background-color: hsl(var(--neon)) !important;
+    border-color: hsl(var(--neon)) !important;
+    color: hsl(0 0% 0%) !important;
+    box-shadow: 0 0 30px hsl(var(--neon) / 0.5);
+    transform: scale(1.02);
   }
 
   /* Large visual card */
@@ -159,6 +236,38 @@
   .animate-marquee {
     animation: marquee 20s linear infinite;
   }
+}
+
+/* Glitch animations */
+@keyframes glitch-1 {
+  0% { transform: translate(0); opacity: 0; }
+  20% { transform: translate(-3px, 2px); opacity: 0.8; }
+  40% { transform: translate(3px, -2px); opacity: 0.8; }
+  60% { transform: translate(-2px, 1px); opacity: 0.8; }
+  80% { transform: translate(2px, -1px); opacity: 0.8; }
+  100% { transform: translate(0); opacity: 0; }
+}
+
+@keyframes glitch-2 {
+  0% { transform: translate(0); opacity: 0; }
+  20% { transform: translate(3px, -2px); opacity: 0.8; }
+  40% { transform: translate(-3px, 2px); opacity: 0.8; }
+  60% { transform: translate(2px, -1px); opacity: 0.8; }
+  80% { transform: translate(-2px, 1px); opacity: 0.8; }
+  100% { transform: translate(0); opacity: 0; }
+}
+
+@keyframes glitch-jitter {
+  0%, 100% { transform: translate(0); }
+  10% { transform: translate(-2px, 1px); }
+  20% { transform: translate(2px, -1px); }
+  30% { transform: translate(-1px, 2px); }
+  40% { transform: translate(1px, -2px); }
+  50% { transform: translate(-2px, -1px); }
+  60% { transform: translate(2px, 1px); }
+  70% { transform: translate(-1px, -2px); }
+  80% { transform: translate(1px, 2px); }
+  90% { transform: translate(-2px, 1px); }
 }
 
 @keyframes marquee {

@@ -1,5 +1,4 @@
 import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
 import navyaPhoto from "@/assets/navya-photo.png";
 
 const HeroSection = () => {
@@ -7,61 +6,45 @@ const HeroSection = () => {
     document.getElementById("work")?.scrollIntoView({ behavior: "smooth" });
   };
 
-  const scrollToContact = () => {
-    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
-  };
-
   return (
-    <section className="min-h-screen flex items-center pt-20 section-padding">
+    <section className="min-h-screen flex items-center pt-20 section-padding graph-paper-bg">
       <div className="container-custom w-full">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center min-h-[calc(100vh-5rem)]">
-          {/* Left Side - Text */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center min-h-[calc(100vh-5rem)]">
+          {/* Left Side - Text (50% width) */}
           <div className="flex flex-col justify-center py-12 lg:py-20 order-2 lg:order-1">
             {/* Small Tag */}
             <div className="inline-flex items-center gap-2 mb-6">
-              <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-              <span className="text-sm font-medium text-muted-foreground uppercase tracking-wider">
-                Growth Marketer
+              <span className="w-2 h-2 rounded-full bg-neon animate-pulse" />
+              <span className="text-sm font-medium text-muted-foreground uppercase tracking-wider font-mono">
+                Growth Marketer / Chaos Enthusiast
               </span>
             </div>
 
-            {/* Main Headline */}
-            <h1 className="heading-bold mb-6">
-              Call me{" "}
-              <span className="gradient-text">Nacho.</span>
-              <br />
-              <span className="text-muted-foreground text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold">
-                (aka Navya Choudhari)
+            {/* Main Headline with Glitch Effect */}
+            <h1 className="hero-headline mb-4">
+              <span className="glitch-text" data-text="CALL ME NACHO.">
+                CALL ME NACHO.
               </span>
             </h1>
 
             {/* Sub-headline */}
             <p className="text-lg md:text-xl text-muted-foreground max-w-lg mb-10 leading-relaxed">
-              Your chaotic good Growth Marketer. I turn messy startup data into clean revenue streams.
+              Your chaotic good Growth Marketer. I turn messy startup data into predictable revenue.
             </p>
 
-            {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row gap-4">
+            {/* CTA Button - Pill shaped, black with neon green hover */}
+            <div className="flex">
               <Button 
                 size="lg" 
                 onClick={scrollToWork}
-                className="text-base px-8 py-6 font-semibold"
+                className="chaos-cta text-base px-10 py-7 font-bold rounded-full"
               >
-                View My Work
-                <ArrowRight className="w-5 h-5 ml-2" />
-              </Button>
-              <Button 
-                variant="outline" 
-                size="lg" 
-                onClick={scrollToContact}
-                className="text-base px-8 py-6 font-semibold"
-              >
-                Let's Talk Growth
+                STEAL MY STRATEGY 🤫
               </Button>
             </div>
           </div>
 
-          {/* Right Side - Photo */}
+          {/* Right Side - Photo (50% width) */}
           <div className="relative flex items-center justify-center lg:justify-end order-1 lg:order-2">
             <div className="relative w-full max-w-md lg:max-w-none lg:w-full">
               {/* Photo Container */}
