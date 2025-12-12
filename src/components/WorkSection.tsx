@@ -65,13 +65,10 @@ const WorkSection = () => {
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                 ) : (
-                  <div className="text-center p-8">
-                    <div className="text-6xl font-black text-primary/20 mb-2">
+                  <div className="w-full h-full bg-gradient-to-br from-muted to-muted/50 flex items-center justify-center">
+                    <div className="text-7xl font-black text-primary/10">
                       {String(index + 1).padStart(2, '0')}
                     </div>
-                    <p className="text-sm text-muted-foreground">
-                      Project Screenshot
-                    </p>
                   </div>
                 )}
                 
