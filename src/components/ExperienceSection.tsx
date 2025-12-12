@@ -1,10 +1,16 @@
+import logoGrapevine from "@/assets/logo-grapevine.png";
+import logoFaff from "@/assets/logo-faff.png";
+import logoSnacc from "@/assets/logo-snacc.png";
+import logoArmoriq from "@/assets/logo-armoriq.png";
+import logoRunable from "@/assets/logo-runable.png";
+
 const ExperienceSection = () => {
   const companies = [
-    { name: "Company 1" },
-    { name: "Company 2" },
-    { name: "Company 3" },
-    { name: "Company 4" },
-    { name: "Company 5" },
+    { name: "Grapevine", logo: logoGrapevine },
+    { name: "Faff", logo: logoFaff },
+    { name: "Snacc", logo: logoSnacc },
+    { name: "Armoriq", logo: logoArmoriq },
+    { name: "Runable", logo: logoRunable },
   ];
 
   return (
@@ -22,12 +28,11 @@ const ExperienceSection = () => {
               key={index}
               className="grayscale opacity-60 hover:opacity-100 hover:grayscale-0 transition-all duration-300"
             >
-              {/* Logo Placeholder */}
-              <div className="w-24 h-10 md:w-32 md:h-12 bg-muted rounded-lg flex items-center justify-center">
-                <span className="text-xs md:text-sm font-semibold text-muted-foreground">
-                  LOGO
-                </span>
-              </div>
+              <img
+                src={company.logo}
+                alt={company.name}
+                className="h-10 md:h-12 w-auto object-contain"
+              />
             </div>
           ))}
         </div>
