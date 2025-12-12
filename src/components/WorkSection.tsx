@@ -53,7 +53,7 @@ const WorkSection = () => {
                 <p className="font-mono text-xs text-muted-foreground">
                   --------------------------------
                 </p>
-                <p className="font-mono font-bold text-lg mt-2">NACHO GROWTH CO.</p>
+                <p className="font-mono font-bold text-lg mt-2">NACHO</p>
                 <p className="font-mono text-xs text-muted-foreground mt-1">
                   Transaction #{String(index + 1).padStart(3, '0')}
                 </p>
