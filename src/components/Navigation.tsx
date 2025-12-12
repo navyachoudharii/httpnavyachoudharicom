@@ -39,13 +39,14 @@ const Navigation = () => {
           {/* Logo */}
           <a
             href="#"
-            className="text-lg font-black text-foreground hover:text-primary transition-colors tracking-tight"
+            className="text-lg hover:text-primary transition-colors tracking-widest"
             onClick={(e) => {
               e.preventDefault();
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
           >
-            NACHO <span className="text-muted-foreground font-medium">/</span> <span className="font-medium text-muted-foreground">NAVYA</span>
+            <span className="font-black text-foreground">NAVYA</span>
+            <span className="font-medium text-muted-foreground ml-1">[NACHO]</span>
           </a>
 
           {/* Desktop Navigation */}
