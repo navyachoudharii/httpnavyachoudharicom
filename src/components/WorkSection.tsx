@@ -7,8 +7,8 @@ const WorkSection = () => {
       title: "Runable",
       role: "Influencer Marketing Lead",
       period: "Nov 2024 / Present",
-      logo: "https://images.crunchbase.com/image/upload/c_pad,h_256,w_256,f_auto,q_auto:eco,dpr_1/zkdnqpsbxb9awz6h4yjz",
-      color: "from-neon-pink to-neon-orange",
+      number: "01",
+      color: "from-primary to-secondary",
       highlights: [
         { metric: "50+", label: "Influencer partnerships in 20 days" },
         { metric: "$3", label: "CPM achieved (industry-beating)" },
@@ -20,8 +20,8 @@ const WorkSection = () => {
       title: "Grapevine",
       role: "Growth Intern",
       period: "Apr / May 2024",
-      logo: "https://media.licdn.com/dms/image/v2/C4D0BAQHxQjqL_kIE5A/company-logo_200_200/company-logo_200_200/0/1630544102220/thegrapevine_in_logo?e=2147483647&v=beta&t=5vVwmQXfJxrC4fknMYZv1lBP8QxXjB9IXCxNPKdC2Ls",
-      color: "from-neon-purple to-neon-pink",
+      number: "02",
+      color: "from-secondary to-primary",
       highlights: [
         { metric: "22%", label: "Increase in user engagement" },
         { metric: "15%", label: "Rise in new user acquisition" },
@@ -33,8 +33,8 @@ const WorkSection = () => {
       title: "Otter",
       role: "Growth & Marketing",
       period: "Project",
-      logo: "https://framerusercontent.com/images/9LvGxGhRPITJXHh25KAVqw3v8.png",
-      color: "from-neon-cyan to-neon-green",
+      number: "03",
+      color: "from-primary to-secondary",
       link: "https://useotter.app/app",
       highlights: [
         { metric: "1.5K", label: "Organic users in month 1" },
@@ -47,8 +47,8 @@ const WorkSection = () => {
       title: "Snacc",
       role: "LinkedIn Growth",
       period: "Project",
-      logo: "https://media.licdn.com/dms/image/v2/D560BAQF56FNiVLzXzQ/company-logo_200_200/company-logo_200_200/0/1718094368026/eatsnacc_logo?e=2147483647&v=beta&t=V6CxZKQOUb24xFKYdK-QXPXB_aL5uUE9ybE5kNvIgYg",
-      color: "from-neon-yellow to-neon-orange",
+      number: "04",
+      color: "from-secondary to-primary",
       link: "https://eatsnacc.com/",
       highlights: [
         { metric: "50→900", label: "Followers growth" },
@@ -61,8 +61,8 @@ const WorkSection = () => {
       title: "faff",
       role: "Growth Intern",
       period: "Oct / Nov 2024",
-      logo: "https://media.licdn.com/dms/image/v2/D4D0BAQFSxkPoxdU2fQ/company-logo_200_200/company-logo_200_200/0/1719388175505/faff_gift_logo?e=2147483647&v=beta&t=F3m4hqXqJj6sLFlG3Y9j4cJq-O9Z7CJ4tn40mbzWEJg",
-      color: "from-neon-orange to-neon-yellow",
+      number: "05",
+      color: "from-primary to-secondary",
       highlights: [
         { metric: "NFC", label: "Personalized gifting cards" },
         { metric: "Cohort", label: "Segmentation framework" },
@@ -104,11 +104,9 @@ const WorkSection = () => {
                 <div className="flex items-start justify-between mb-4">
                   <div>
                     <div className="flex items-center gap-3 mb-1">
-                      <img 
-                        src={project.logo} 
-                        alt={`${project.title} logo`}
-                        className="w-10 h-10 rounded-lg object-cover"
-                      />
+                      <span className="text-3xl font-display font-bold text-primary/30">
+                        {project.number}
+                      </span>
                       <h3 className="font-display text-2xl font-bold text-foreground">
                         {project.title}
                       </h3>

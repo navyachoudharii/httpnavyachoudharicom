@@ -1,4 +1,4 @@
-import { Brain, Zap, Heart, Flame, Crown, Sparkles } from "lucide-react";
+import { Brain, Zap, Heart, Flame, Sparkles } from "lucide-react";
 
 const AboutSection = () => {
   const superpowers = [
@@ -36,11 +36,7 @@ const AboutSection = () => {
       <div className="relative z-10 max-w-6xl mx-auto">
         {/* Section Header */}
         <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 mb-4">
-            <Crown className="w-6 h-6 text-secondary animate-wiggle" />
-            <span className="text-sm uppercase tracking-widest text-muted-foreground">Who is NACHO?</span>
-            <Crown className="w-6 h-6 text-secondary animate-wiggle" style={{ animationDelay: "0.5s" }} />
-          </div>
+          <span className="text-sm uppercase tracking-widest text-muted-foreground mb-4 block">Who is NACHO?</span>
           <h2 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold mb-6">
             I wear my <span className="gradient-text">chaos</span> as a crown
           </h2>
