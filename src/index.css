@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -102,13 +102,13 @@
     background-size: 40px 40px;
   }
 
-  /* Hero headline - stacked and tight */
+  /* Hero headline - elegant and high-tech */
   .hero-headline {
-    font-family: 'Syne', 'Inter', sans-serif;
-    font-size: clamp(3.5rem, 12vw, 7rem);
-    font-weight: 800;
-    line-height: 0.9;
-    letter-spacing: -0.05em;
+    font-family: 'Outfit', 'Inter', sans-serif;
+    font-size: clamp(3rem, 10vw, 6rem);
+    font-weight: 600;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
     color: hsl(var(--foreground));
   }
 
