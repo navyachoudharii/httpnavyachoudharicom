@@ -6,7 +6,7 @@ const Footer = () => {
       <div className="max-w-6xl mx-auto text-center">
         <div className="flex items-center justify-center gap-2 mb-4">
           <Sparkles className="w-4 h-4 text-primary animate-pulse" />
-          <span className="font-display text-lg font-bold gradient-text">navya choudhari</span>
+          <span className="font-display text-lg font-bold gradient-text">NACHO</span>
           <Sparkles className="w-4 h-4 text-neon-cyan animate-pulse" style={{ animationDelay: "0.5s" }} />
         </div>
         

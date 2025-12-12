@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { ArrowDown, Sparkles, Crown, Zap } from "lucide-react";
+import navyaPhoto from "@/assets/navya-photo.png";
 
 const HeroSection = () => {
   const scrollToContact = () => {
@@ -18,6 +19,19 @@ const HeroSection = () => {
       <div className="blob w-64 h-64 bg-neon-cyan/30 bottom-20 left-1/4" style={{ animationDelay: "4s" }} />
       
       <div className="relative z-10 text-center max-w-5xl mx-auto">
+        {/* Profile Photo */}
+        <div className="mb-8 flex justify-center">
+          <div className="relative">
+            <div className="absolute inset-0 bg-gradient-to-r from-neon-pink via-neon-orange to-neon-cyan rounded-full blur-xl opacity-60 animate-pulse" />
+            <img 
+              src={navyaPhoto} 
+              alt="Navya Choudhari" 
+              className="relative w-40 h-40 sm:w-48 sm:h-48 rounded-full object-cover border-4 border-background shadow-2xl"
+            />
+            <div className="absolute -bottom-2 -right-2 text-3xl animate-bounce">👑</div>
+          </div>
+        </div>
+
         {/* Crown Badge */}
         <div className="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-full border border-primary/30 bg-primary/10 animate-bounce-slow">
           <Crown className="w-4 h-4 text-secondary" />
@@ -26,20 +40,25 @@ const HeroSection = () => {
         </div>
 
         {/* Main Heading */}
-        <h1 className="font-display text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-extrabold mb-6 leading-none tracking-tight">
-          <span className="block text-foreground">Hey, I'm</span>
-          <span className="gradient-text block">NAVYA</span>
+        <h1 className="font-display text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-extrabold mb-4 leading-none tracking-tight">
+          <span className="gradient-text block">NACHO</span>
         </h1>
+        <p className="text-lg sm:text-xl text-muted-foreground mb-6 font-medium">
+          aka Navya Choudhari
+        </p>
 
         {/* Tagline */}
-        <p className="text-xl sm:text-2xl md:text-3xl text-muted-foreground mb-4 font-medium">
-          Growth Marketer • Product Experimenter • 
+        <p className="text-2xl sm:text-3xl md:text-4xl text-foreground mb-4 font-display font-bold">
+          I ship fast. I break things. I make it <span className="text-neon-cyan">rain users</span>. 🌧️
+        </p>
+
+        <p className="text-lg text-muted-foreground mb-4 font-medium">
+          Growth Marketer <span className="text-neon-pink">×</span> Product Experimenter <span className="text-neon-orange">×</span> 
           <span className="text-neon-cyan"> Chaos Channeler</span> ✨
         </p>
 
-        <p className="text-lg text-foreground/70 max-w-2xl mx-auto mb-8">
-          20 y/o building viral loops, running experiments at lightspeed, 
-          and turning my neurodivergent brain into an <span className="text-primary font-semibold">unfair advantage</span> 🧠💥
+        <p className="text-base text-foreground/70 max-w-2xl mx-auto mb-8">
+          20 y/o turning my neurodivergent brain into an <span className="text-primary font-semibold">unfair advantage</span> 🧠💥
         </p>
 
         {/* CTAs */}
