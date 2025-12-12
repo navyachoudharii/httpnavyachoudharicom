@@ -4,17 +4,17 @@ const services = [
   {
     icon: Users,
     title: "User Acquisition",
-    description: "From cold outreach to viral loops, I build systems that bring users in the door—and keep them coming back.",
+    description: "Paid Social, SEM, and creative strategy. I find your customers where they hang out.",
   },
   {
     icon: TrendingUp,
-    title: "Conversion Rate Optimization",
-    description: "A/B tests, funnel analysis, and landing page experiments that turn visitors into customers.",
+    title: "CRO & Analytics",
+    description: "If you can't measure it, you can't improve it. I set up the tracking infrastructure (GA4, GTM) to make data actionable.",
   },
   {
     icon: FileText,
     title: "Content Strategy",
-    description: "SEO-driven content, LinkedIn growth, and founder-led storytelling that builds authority and drives organic traffic.",
+    description: "Building brand authority that compounds over time, not just quick hits.",
   },
 ];
 
@@ -30,12 +30,12 @@ const ServicesSection = () => {
           What I Do
         </h2>
 
-        {/* Services Grid */}
+        {/* Services Grid - Bento Style */}
         <div className="grid md:grid-cols-3 gap-6">
           {services.map((service, index) => (
-            <div key={index} className="bento-card text-center">
-              <div className="inline-flex items-center justify-center w-14 h-14 rounded-xl bg-primary/10 text-primary mb-6">
-                <service.icon className="w-7 h-7" />
+            <div key={index} className="bento-card">
+              <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-primary/10 text-primary mb-5">
+                <service.icon className="w-6 h-6" />
               </div>
               <h3 className="text-xl font-bold mb-3">{service.title}</h3>
               <p className="text-muted-foreground text-sm leading-relaxed">

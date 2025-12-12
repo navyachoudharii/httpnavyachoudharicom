@@ -1,26 +1,24 @@
-import { ExternalLink } from "lucide-react";
-
 const caseStudies = [
   {
-    title: "Runable",
-    description: "Scaled influencer acquisition from 0 to 50+ partnerships in just 20 days across US, UK & Canada markets.",
-    metric: "+3K",
-    metricLabel: "Influencer Deals",
-    link: null,
+    title: "Runable User Acquisition",
+    challenge: "High CAC and low visibility in a crowded influencer marketing space.",
+    fix: "Launched A/B tested outreach campaigns and optimized the partnership funnel across US, UK & Canada.",
+    result: "+3K",
+    resultText: "influencer partnerships closed while achieving $3 CPM",
   },
   {
-    title: "Grapevine",
-    description: "Executed growth strategy across digital channels, driving measurable increases in user engagement.",
-    metric: "+22%",
-    metricLabel: "Engagement Boost",
-    link: null,
+    title: "Otter Organic Growth",
+    challenge: "The company relied entirely on paid ads; organic traffic was non-existent.",
+    fix: "Implemented community-led growth strategy and high-converting cold email systems.",
+    result: "1.5K",
+    resultText: "organic users acquired in the first month",
   },
   {
-    title: "Otter",
-    description: "Drove organic acquisition through community-led strategies and high-converting cold email systems.",
-    metric: "1.5K",
-    metricLabel: "Organic Users in Month 1",
-    link: "https://useotter.app/app",
+    title: "Grapevine Funnel Optimization",
+    challenge: "High traffic, but visitors weren't converting into engaged users.",
+    fix: "Redesigned the engagement flow and added targeted content loops.",
+    result: "+22%",
+    resultText: "boost in user engagement within 8 weeks",
   },
 ];
 
@@ -30,51 +28,52 @@ const WorkSection = () => {
       <div className="container-custom">
         {/* Section Header */}
         <p className="text-sm text-primary font-semibold uppercase tracking-wider mb-4">
-          Selected Work
+          Case Studies
         </p>
-        <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">
-          The Metrics
+        <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-12">
+          The Work
         </h2>
-        <p className="text-lg text-muted-foreground mb-12 max-w-2xl">
-          Real results from real experiments. Here's what happens when strategy meets execution.
-        </p>
 
-        {/* Case Study Cards - Bento Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* Case Study Cards */}
+        <div className="grid lg:grid-cols-3 gap-6">
           {caseStudies.map((study, index) => (
             <div
               key={index}
-              className="bento-card flex flex-col justify-between group"
+              className="bento-card flex flex-col"
             >
-              <div>
-                {/* Header with title and link */}
-                <div className="flex items-start justify-between mb-4">
-                  <h3 className="text-xl font-bold text-foreground">
-                    {study.title}
-                  </h3>
-                  {study.link && (
-                    <a
-                      href={study.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="p-2 -m-2 text-muted-foreground hover:text-primary transition-colors"
-                    >
-                      <ExternalLink className="w-5 h-5" />
-                    </a>
-                  )}
-                </div>
+              {/* Title */}
+              <h3 className="text-xl font-bold text-foreground mb-4">
+                {study.title}
+              </h3>
 
-                {/* Description */}
-                <p className="text-muted-foreground text-sm leading-relaxed mb-6">
-                  {study.description}
+              {/* Challenge */}
+              <div className="mb-4">
+                <p className="text-sm font-semibold text-primary uppercase tracking-wide mb-1">
+                  The Challenge
+                </p>
+                <p className="text-muted-foreground text-sm leading-relaxed">
+                  {study.challenge}
                 </p>
               </div>
 
-              {/* Big Metric */}
-              <div className="pt-4 border-t border-border">
-                <div className="metric-number">{study.metric}</div>
-                <p className="text-sm text-muted-foreground font-medium">
-                  {study.metricLabel}
+              {/* Fix */}
+              <div className="mb-6">
+                <p className="text-sm font-semibold text-primary uppercase tracking-wide mb-1">
+                  The Fix
+                </p>
+                <p className="text-muted-foreground text-sm leading-relaxed">
+                  {study.fix}
+                </p>
+              </div>
+
+              {/* Result - Big Number */}
+              <div className="mt-auto pt-4 border-t border-border">
+                <p className="text-sm font-semibold text-primary uppercase tracking-wide mb-2">
+                  The Result
+                </p>
+                <div className="metric-number">{study.result}</div>
+                <p className="text-sm text-muted-foreground">
+                  {study.resultText}
                 </p>
               </div>
             </div>
