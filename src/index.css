@@ -46,6 +46,10 @@
     /* Neon green for CTA hover */
     --neon: 120 100% 50%;
 
+    /* Footer colors - dark charcoal */
+    --footer: 0 0% 15%;
+    --footer-foreground: 0 0% 95%;
+
     --sidebar-background: 30 10% 96%;
     --sidebar-foreground: 30 5% 10%;
     --sidebar-primary: 24 95% 53%;
@@ -225,6 +229,31 @@
   /* Bold heading style */
   .heading-bold {
     @apply text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black leading-[1.05] tracking-tight;
+  }
+
+  /* Slack chat bubble */
+  .slack-bubble {
+    @apply bg-white border border-border rounded-lg p-4 shadow-md;
+    border-left: 4px solid hsl(var(--primary));
+  }
+
+  /* iMessage chat bubble */
+  .imessage-bubble {
+    @apply rounded-2xl p-4 shadow-md;
+    background: linear-gradient(135deg, #007AFF 0%, #5856D6 100%);
+    border-bottom-right-radius: 4px;
+  }
+
+  /* Sticker badge for footer */
+  .sticker-badge {
+    padding: 0.5rem 0.75rem;
+    background: hsl(var(--footer-foreground) / 0.1);
+    color: hsl(var(--footer-foreground) / 0.4);
+    font-size: 0.875rem;
+    font-weight: 700;
+    border-radius: 0.5rem;
+    border: 1px solid hsl(var(--footer-foreground) / 0.2);
+    font-family: 'Space Mono', monospace;
   }
 }
 
