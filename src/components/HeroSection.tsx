@@ -20,11 +20,11 @@ const HeroSection = () => {
               </span>
             </div>
 
-            {/* Main Headline with Glitch Effect */}
-            <h1 className="hero-headline mb-4">
-              <span className="glitch-text" data-text="CALL ME NACHO.">
-                CALL ME NACHO.
-              </span>
+            {/* Main Headline with Glitch Effect - Stacked */}
+            <h1 className="hero-headline mb-6">
+              <span className="glitch-text block" data-text="CALL">CALL</span>
+              <span className="glitch-text block" data-text="ME">ME</span>
+              <span className="glitch-text block" data-text="NACHO.">NACHO.</span>
             </h1>
 
             {/* Sub-headline */}
