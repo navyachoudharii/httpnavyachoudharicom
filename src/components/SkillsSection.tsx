@@ -4,7 +4,6 @@ const SkillsSection = () => {
   const skillCategories = [
     {
       title: "Growth Marketing",
-      emoji: "🚀",
       color: "neon-pink",
       skills: [
         "Influencer Marketing",
@@ -17,7 +16,6 @@ const SkillsSection = () => {
     },
     {
       title: "Content & Social",
-      emoji: "📱",
       color: "neon-cyan",
       skills: [
         "LinkedIn Growth",
@@ -30,7 +28,6 @@ const SkillsSection = () => {
     },
     {
       title: "Product & Strategy",
-      emoji: "🎯",
       color: "neon-yellow",
       skills: [
         "User Research",
@@ -43,7 +40,6 @@ const SkillsSection = () => {
     },
     {
       title: "Tools & Analytics",
-      emoji: "🛠️",
       color: "neon-orange",
       skills: [
         "Analytics Platforms",
@@ -54,15 +50,6 @@ const SkillsSection = () => {
         "Automation Tools",
       ],
     },
-  ];
-
-  const softSkills = [
-    { name: "Speed Execution", emoji: "⚡" },
-    { name: "Creative Thinking", emoji: "🧠" },
-    { name: "Empathy", emoji: "💜" },
-    { name: "Resilience", emoji: "🔥" },
-    { name: "Adaptability", emoji: "🌊" },
-    { name: "Communication", emoji: "🎤" },
   ];
 
   return (
@@ -81,7 +68,7 @@ const SkillsSection = () => {
             My <span className="gradient-text">toolkit</span> for chaos
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Everything I use to turn wild ideas into shipped experiments 🧪
+            Everything I use to turn ideas into shipped experiments
           </p>
         </div>
 
@@ -92,7 +79,6 @@ const SkillsSection = () => {
               key={index}
               className="gradient-border p-6 card-hover"
             >
-              <div className="text-4xl mb-3">{category.emoji}</div>
               <h3 className={`font-display text-xl font-bold mb-4 text-${category.color}`}>
                 {category.title}
               </h3>
@@ -109,24 +95,6 @@ const SkillsSection = () => {
               </ul>
             </div>
           ))}
-        </div>
-
-        {/* Soft Skills */}
-        <div className="text-center">
-          <h3 className="font-display text-2xl font-bold mb-6 text-foreground">
-            The <span className="text-primary">human</span> side ✨
-          </h3>
-          <div className="flex flex-wrap justify-center gap-4">
-            {softSkills.map((skill, index) => (
-              <div 
-                key={index}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-muted/50 border border-border hover:border-primary/50 hover:bg-primary/10 transition-all duration-300 cursor-default"
-              >
-                <span className="text-lg">{skill.emoji}</span>
-                <span className="font-medium text-foreground">{skill.name}</span>
-              </div>
-            ))}
-          </div>
         </div>
 
         {/* Education */}

@@ -38,7 +38,7 @@ const AboutSection = () => {
         <div className="text-center mb-16">
           <div className="inline-flex items-center gap-2 mb-4">
             <Crown className="w-6 h-6 text-secondary animate-wiggle" />
-            <span className="text-sm uppercase tracking-widest text-muted-foreground">My Story</span>
+            <span className="text-sm uppercase tracking-widest text-muted-foreground">Who is NACHO?</span>
             <Crown className="w-6 h-6 text-secondary animate-wiggle" style={{ animationDelay: "0.5s" }} />
           </div>
           <h2 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold mb-6">
@@ -74,9 +74,8 @@ const AboutSection = () => {
           <div className="relative">
             <div className="gradient-border p-8 glow-pink">
               <div className="text-center">
-                <div className="text-6xl mb-4">👑</div>
                 <h3 className="font-display text-2xl font-bold mb-4 gradient-text">
-                  The "Messy" Brain Advantage
+                  How I Think Different
                 </h3>
                 <ul className="text-left space-y-3 text-foreground/80">
                   <li className="flex items-start gap-2">

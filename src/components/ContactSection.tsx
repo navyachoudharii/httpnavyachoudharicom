@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Mail, Linkedin, Send, Sparkles, Zap } from "lucide-react";
+import { Mail, Linkedin, Send, Sparkles, Zap, Twitter } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 const ContactSection = () => {
@@ -56,8 +56,7 @@ const ContactSection = () => {
             Let's <span className="gradient-text">build</span> something
           </h2>
           <p className="text-lg text-muted-foreground max-w-xl mx-auto">
-            Got a growth challenge? Wild experiment idea? Or just want to chat about 
-            neurodivergent superpowers? I'm all ears. 👂✨
+            Got a growth challenge? Project idea? Or just want to connect? I'm all ears.
           </p>
         </div>
 
@@ -139,11 +138,11 @@ const ContactSection = () => {
             {/* Quick Links */}
             <div>
               <h3 className="font-display text-xl font-bold mb-4 text-foreground">
-                Or reach out directly 👇
+                Or reach out directly
               </h3>
               <div className="space-y-4">
                 <a 
-                  href="mailto:navyachoudhari2@gmail.com"
+                  href="mailto:hello@navyachoudhari.com"
                   className="flex items-center gap-4 p-4 rounded-lg bg-muted/50 hover:bg-primary/10 border border-border hover:border-primary/50 transition-all duration-300 group"
                 >
                   <div className="p-3 rounded-full bg-primary/20 group-hover:bg-primary/30 transition-colors">
@@ -151,7 +150,7 @@ const ContactSection = () => {
                   </div>
                   <div>
                     <div className="font-medium text-foreground">Email me</div>
-                    <div className="text-sm text-muted-foreground">navyachoudhari2@gmail.com</div>
+                    <div className="text-sm text-muted-foreground">hello@navyachoudhari.com</div>
                   </div>
                 </a>
 
@@ -169,18 +168,31 @@ const ContactSection = () => {
                     <div className="text-sm text-muted-foreground">@navyachoudhari</div>
                   </div>
                 </a>
+
+                <a 
+                  href="https://x.com/nachoyaps"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-4 p-4 rounded-lg bg-muted/50 hover:bg-primary/10 border border-border hover:border-primary/50 transition-all duration-300 group"
+                >
+                  <div className="p-3 rounded-full bg-foreground/20 group-hover:bg-foreground/30 transition-colors">
+                    <Twitter className="w-5 h-5 text-foreground" />
+                  </div>
+                  <div>
+                    <div className="font-medium text-foreground">Follow on X</div>
+                    <div className="text-sm text-muted-foreground">@nachoyaps</div>
+                  </div>
+                </a>
               </div>
             </div>
 
             {/* Fun CTA */}
             <div className="gradient-border p-6 text-center">
-              <div className="text-4xl mb-3">🤝</div>
               <h4 className="font-display text-lg font-bold text-foreground mb-2">
                 Let's make some noise
               </h4>
               <p className="text-sm text-muted-foreground">
-                Whether it's a full-time role, freelance gig, or just vibing about growth — 
-                I'm always down to connect with fellow chaos enjoyers.
+                Whether it's a full-time role, freelance gig, or collaboration, I'm always down to connect.
               </p>
             </div>
           </div>
