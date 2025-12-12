@@ -1,15 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, MessageCircle } from "lucide-react";
 
-const tools = [
-  { name: "GA4", icon: "📊" },
-  { name: "HubSpot", icon: "🟠" },
-  { name: "Figma", icon: "🎨" },
-  { name: "SQL", icon: "🗃️" },
-  { name: "Notion", icon: "📝" },
-  { name: "Mixpanel", icon: "📈" },
-];
-
 const HeroSection = () => {
   const scrollToWork = () => {
     document.getElementById("work")?.scrollIntoView({ behavior: "smooth" });
@@ -29,12 +20,12 @@ const HeroSection = () => {
         </h1>
 
         {/* Sub-headline */}
-        <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10">
-          I'm Navya. A Growth Marketer who helps brands scale from 0 to 1 through data-driven experiments.
-        </p>
+        <h2 className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10 font-normal">
+          I'm Navya. I bridge the gap between "gut feeling" and "data-driven growth" for early-stage brands.
+        </h2>
 
         {/* CTA Buttons */}
-        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16">
+        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
           <Button 
             size="lg" 
             onClick={scrollToWork}
@@ -49,24 +40,9 @@ const HeroSection = () => {
             onClick={scrollToContact}
             className="text-base px-8 py-6 font-semibold"
           >
-            Let's Talk
+            Let's Talk Growth
             <MessageCircle className="w-5 h-5 ml-2" />
           </Button>
-        </div>
-
-        {/* Social Proof - Tools Strip */}
-        <div className="border-t border-border pt-10">
-          <p className="text-sm text-muted-foreground mb-6 uppercase tracking-wider font-medium">
-            Tools I Master
-          </p>
-          <div className="flex flex-wrap justify-center gap-3">
-            {tools.map((tool) => (
-              <div key={tool.name} className="tool-badge">
-                <span>{tool.icon}</span>
-                <span>{tool.name}</span>
-              </div>
-            ))}
-          </div>
         </div>
       </div>
     </section>
