@@ -10,13 +10,7 @@ const SocialProofSection = () => {
       type: "imessage",
       align: "right",
       text: "You are a chaos wizard. Thanks for the fix.",
-      sender: "Startup Founder",
-    },
-    {
-      type: "slack",
-      align: "left",
-      text: "Please never leave us.",
-      sender: "CEO",
+      sender: "Founder",
     },
   ];
 
