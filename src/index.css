@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -33,6 +35,13 @@
     --ring: 24 95% 53%;
 
     --radius: 1rem;
+
+    /* Marquee colors - bright yellow */
+    --marquee: 50 100% 50%;
+    --marquee-foreground: 0 0% 0%;
+
+    /* Receipts section background */
+    --receipts-bg: 30 10% 94%;
 
     --sidebar-background: 30 10% 96%;
     --sidebar-foreground: 30 5% 10%;
@@ -87,6 +96,40 @@
     @apply -translate-y-2 shadow-2xl;
   }
 
+  /* Receipt card styling */
+  .receipt-card {
+    @apply bg-white p-6 pt-8 shadow-lg relative transition-all duration-300;
+    clip-path: polygon(
+      0% 0%,
+      100% 0%,
+      100% calc(100% - 10px),
+      95% 100%,
+      90% calc(100% - 10px),
+      85% 100%,
+      80% calc(100% - 10px),
+      75% 100%,
+      70% calc(100% - 10px),
+      65% 100%,
+      60% calc(100% - 10px),
+      55% 100%,
+      50% calc(100% - 10px),
+      45% 100%,
+      40% calc(100% - 10px),
+      35% 100%,
+      30% calc(100% - 10px),
+      25% 100%,
+      20% calc(100% - 10px),
+      15% 100%,
+      10% calc(100% - 10px),
+      5% 100%,
+      0% calc(100% - 10px)
+    );
+  }
+
+  .receipt-card:hover {
+    @apply -translate-y-2 shadow-2xl;
+  }
+
   /* Gradient text */
   .gradient-text {
     @apply bg-gradient-to-r from-primary via-orange-400 to-primary bg-clip-text text-transparent;
@@ -111,6 +154,19 @@
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+
+  .animate-marquee {
+    animation: marquee 20s linear infinite;
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
   }
 }
 
