@@ -29,7 +29,7 @@ const HeroSection = () => {
 
             {/* Sub-headline */}
             <p className="text-lg md:text-xl text-muted-foreground max-w-md mb-8 leading-relaxed">
-              Your chaotic good Growth Marketer. I turn messy startup data into revenue.
+              I make messy funnels behave and revenue show up.
             </p>
 
             {/* CTA Button - Pill shaped, black with neon green hover */}
