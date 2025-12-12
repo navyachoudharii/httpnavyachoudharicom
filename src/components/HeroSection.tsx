@@ -12,7 +12,7 @@ const HeroSection = () => {
   };
 
   return (
-    <section className="min-h-screen flex items-center pt-20">
+    <section className="min-h-screen flex items-center pt-20 section-padding">
       <div className="container-custom w-full">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center min-h-[calc(100vh-5rem)]">
           {/* Left Side - Text */}
