@@ -26,7 +26,7 @@ const ExperienceSection = () => {
           {companies.map((company, index) => (
             <div
               key={index}
-              className="grayscale opacity-60 hover:opacity-100 hover:grayscale-0 transition-all duration-300"
+              className="opacity-80 hover:opacity-100 transition-all duration-300"
             >
               <img
                 src={company.logo}
