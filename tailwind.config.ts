@@ -17,6 +17,7 @@ export default {
         sans: ['Inter', 'system-ui', 'sans-serif'],
         display: ['Syne', 'Inter', 'system-ui', 'sans-serif'],
         clash: ['Clash Display', 'Inter', 'system-ui', 'sans-serif'],
+        handwritten: ['Caveat', 'cursive'],
         mono: ['Space Mono', 'Courier New', 'monospace'],
       },
       colors: {
