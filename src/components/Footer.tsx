@@ -1,6 +1,11 @@
 import { Scissors } from "lucide-react";
+import { useState } from "react";
+import { Dialog, DialogContent, DialogClose, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
 
 const Footer = () => {
+  const [showScanResult, setShowScanResult] = useState(false);
+  
   // Generate barcode bars
   const barcodeBars = Array.from({ length: 40 }, (_, i) => ({
     width: Math.random() > 0.5 ? 2 : 1,
@@ -29,11 +34,15 @@ const Footer = () => {
           
           {/* Left Column - Barcode & Copyright */}
           <div className="flex flex-col items-start">
-            <div className="flex items-end h-16 gap-px mb-3">
+            <button 
+              onClick={() => setShowScanResult(true)}
+              className="flex items-end h-16 gap-px mb-3 cursor-pointer hover:opacity-80 transition-opacity group"
+              aria-label="Scan barcode"
+            >
               {barcodeBars.map((bar, i) => (
                 <div
                   key={i}
-                  className="bg-foreground"
+                  className="bg-foreground group-hover:bg-primary transition-colors"
                   style={{
                     width: `${bar.width}px`,
                     height: `${40 + Math.random() * 24}px`,
@@ -41,7 +50,7 @@ const Footer = () => {
                   }}
                 />
               ))}
-            </div>
+            </button>
             <p className="text-[10px] font-mono text-muted-foreground">
               © {new Date().getFullYear()} NAVYA [NACHO]
             </p>
@@ -125,6 +134,102 @@ const Footer = () => {
           </div>
         </div>
       </div>
+
+      {/* Barcode Scan Result Modal */}
+      <Dialog open={showScanResult} onOpenChange={setShowScanResult}>
+        <DialogContent className="max-w-sm p-0 border-0 bg-transparent shadow-none">
+          <VisuallyHidden>
+            <DialogTitle>Scan Result</DialogTitle>
+            <DialogDescription>Barcode scan result for Navya Choudhari</DialogDescription>
+          </VisuallyHidden>
+          <div className="bg-[#faf9f6] text-foreground font-mono shadow-2xl animate-receipt-print">
+            {/* Header */}
+            <div className="p-6 text-center border-b-2 border-dashed border-foreground/20">
+              <p className="text-xs text-muted-foreground mb-2">
+                ════════════════════════════════
+              </p>
+              <p className="text-xs text-primary font-bold animate-pulse">✓ SCAN SUCCESSFUL</p>
+              <h3 className="text-xl font-bold tracking-wider mt-2">PRODUCT INFO</h3>
+              <p className="text-xs text-muted-foreground mt-2">
+                ════════════════════════════════
+              </p>
+            </div>
+
+            {/* Product Details */}
+            <div className="px-6 py-4 space-y-3">
+              <div className="flex justify-between items-center">
+                <span className="text-xs text-muted-foreground">NAME:</span>
+                <span className="font-bold">NAVYA CHOUDHARI</span>
+              </div>
+              <div className="flex justify-between items-center">
+                <span className="text-xs text-muted-foreground">AKA:</span>
+                <span className="font-bold text-primary">NACHO</span>
+              </div>
+              <p className="text-xs text-muted-foreground text-center">
+                --------------------------------
+              </p>
+              <div className="flex justify-between items-center">
+                <span className="text-xs text-muted-foreground">TYPE:</span>
+                <span className="font-bold">GROWTH MARKETER</span>
+              </div>
+              <div className="flex justify-between items-center">
+                <span className="text-xs text-muted-foreground">STATUS:</span>
+                <span className="font-bold text-green-600">AVAILABLE</span>
+              </div>
+              <div className="flex justify-between items-center">
+                <span className="text-xs text-muted-foreground">LOCATION:</span>
+                <span className="font-bold">BANGALORE, IN</span>
+              </div>
+              <p className="text-xs text-muted-foreground text-center">
+                --------------------------------
+              </p>
+              <div className="flex justify-between items-start">
+                <span className="text-xs text-muted-foreground">SKILLS:</span>
+                <span className="font-bold text-right text-sm">
+                  SEO / PAID ADS / CRO<br/>
+                  ANALYTICS / A/B TESTING
+                </span>
+              </div>
+              <p className="text-xs text-muted-foreground text-center">
+                --------------------------------
+              </p>
+              <div className="flex justify-between items-center">
+                <span className="text-xs text-muted-foreground">SUPERPOWER:</span>
+                <span className="font-bold text-primary">CHAOS → REVENUE</span>
+              </div>
+            </div>
+
+            {/* Footer */}
+            <div className="p-6 border-t border-dashed border-foreground/20">
+              <div className="flex flex-col items-center gap-4">
+                {/* Mini barcode */}
+                <div className="flex gap-[1px] h-6">
+                  {[...Array(30)].map((_, i) => (
+                    <div 
+                      key={i} 
+                      className="bg-foreground"
+                      style={{ 
+                        width: Math.random() > 0.5 ? '2px' : '1px',
+                        opacity: Math.random() > 0.3 ? 1 : 0.5
+                      }}
+                    />
+                  ))}
+                </div>
+                
+                <p className="text-[10px] text-muted-foreground text-center">
+                  THANK YOU FOR SCANNING!
+                </p>
+                
+                <DialogClose asChild>
+                  <button className="text-xs uppercase tracking-widest hover:text-primary transition-colors border border-dashed border-foreground/30 px-6 py-2 hover:border-primary">
+                    ✂ CLOSE ✂
+                  </button>
+                </DialogClose>
+              </div>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
     </footer>
   );
 };
