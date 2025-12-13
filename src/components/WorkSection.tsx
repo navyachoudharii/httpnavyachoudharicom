@@ -100,19 +100,23 @@ const WorkSection = () => {
               {/* Receipt Footer / Barcode */}
               <div className="mt-6 pt-4 border-t border-dashed border-foreground/20">
                 <div className="flex flex-col items-center gap-2">
-                  {/* Barcode visual */}
-                  <div className="flex gap-[2px] h-8">
+                  {/* Clickable Barcode */}
+                  <button 
+                    onClick={() => setSelectedReceipt(receipt)}
+                    className="flex gap-[2px] h-8 cursor-pointer hover:opacity-80 transition-opacity group/barcode"
+                    aria-label={`View ${receipt.item} case study`}
+                  >
                     {[...Array(30)].map((_, i) => (
                       <div 
                         key={i} 
-                        className="bg-foreground"
+                        className="bg-foreground group-hover/barcode:bg-primary transition-colors"
                         style={{ 
                           width: Math.random() > 0.5 ? '2px' : '1px',
                           opacity: Math.random() > 0.3 ? 1 : 0.5
                         }}
                       />
                     ))}
-                  </div>
+                  </button>
                   <button 
                     onClick={() => setSelectedReceipt(receipt)}
                     className="group/btn font-mono text-xs bg-primary text-primary-foreground hover:bg-primary/90 transition-all uppercase tracking-wider px-4 py-2 mt-2 flex items-center gap-2"
