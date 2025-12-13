@@ -86,7 +86,7 @@ const Footer = () => {
           <div className="flex items-center justify-end gap-3">
             {/* Arrow indicator */}
             <div className="flex items-center gap-1 animate-pulse">
-              <span className="text-xs font-mono text-muted-foreground hidden sm:block">click here</span>
+              <span className="text-xs font-mono text-foreground font-bold hidden sm:block">click here</span>
               <svg 
                 className="w-6 h-6 text-foreground" 
                 viewBox="0 0 24 24" 
