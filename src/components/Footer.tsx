@@ -13,9 +13,9 @@ const Footer = () => {
   }));
 
   return (
-    <footer id="contact" className="bg-background graph-paper-bg pt-8 pb-12 px-6 md:px-12">
+    <footer id="contact" className="bg-background graph-paper-bg pt-8 pb-12 px-4 sm:px-6 md:px-12">
       {/* Tear-off Separator */}
-      <div className="relative mb-10">
+      <div className="relative mb-8 md:mb-10">
         {/* Scissors and text */}
         <div className="flex items-center gap-2 mb-1">
           <Scissors className="w-4 h-4 text-muted-foreground rotate-0" />
@@ -30,10 +30,10 @@ const Footer = () => {
 
       {/* Main Content */}
       <div className="container-custom">
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+        <div className="flex flex-col md:flex-row items-center md:items-center justify-between gap-6 md:gap-8">
           
           {/* Left Column - Barcode & Copyright */}
-          <div className="flex flex-col items-start">
+          <div className="flex flex-col items-center md:items-start w-full md:w-auto">
             <button 
               onClick={() => setShowScanResult(true)}
               className="flex items-end h-16 gap-px mb-3 cursor-pointer hover:opacity-80 transition-opacity group"
@@ -57,7 +57,7 @@ const Footer = () => {
           </div>
 
           {/* Center Column - Contact Data */}
-          <div className="flex flex-col items-center text-center flex-1">
+          <div className="flex flex-col items-center text-center w-full md:flex-1">
             <span className="text-[10px] font-mono text-muted-foreground uppercase tracking-widest mb-2">
               Sent To:
             </span>
@@ -92,7 +92,7 @@ const Footer = () => {
           </div>
 
           {/* Right Column - Stamp CTA */}
-          <div className="flex items-center justify-end gap-3">
+          <div className="flex items-center justify-center md:justify-end gap-3 w-full md:w-auto">
             {/* Arrow indicator */}
             <div className="flex items-center gap-1 animate-pulse">
               <span className="text-xs font-mono text-foreground font-bold hidden sm:block">click here</span>

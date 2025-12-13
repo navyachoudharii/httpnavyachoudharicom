@@ -267,7 +267,7 @@
   }
 
   .animate-logo-scroll {
-    animation: logo-scroll 12s linear infinite;
+    animation: logo-scroll 6s linear infinite;
   }
 }
 
