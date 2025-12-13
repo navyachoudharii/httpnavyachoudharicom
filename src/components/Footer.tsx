@@ -36,7 +36,7 @@ const Footer = () => {
           <div className="flex flex-col items-center md:items-start w-full md:w-auto">
             <button 
               onClick={() => setShowScanResult(true)}
-              className="flex items-end h-16 gap-px mb-3 cursor-pointer hover:opacity-80 transition-opacity group"
+              className="flex items-end h-16 gap-px mb-1 cursor-pointer hover:opacity-80 transition-opacity group"
               aria-label="Scan barcode"
             >
               {barcodeBars.map((bar, i) => (
@@ -51,6 +51,9 @@ const Footer = () => {
                 />
               ))}
             </button>
+            <span className="text-[10px] text-muted-foreground font-mono animate-pulse mb-2">
+              tap to scan ↑
+            </span>
             <p className="text-[10px] font-mono text-muted-foreground">
               © {new Date().getFullYear()} NAVYA [NACHO]
             </p>
