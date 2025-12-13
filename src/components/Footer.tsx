@@ -25,11 +25,10 @@ const Footer = () => {
 
       {/* Main Content */}
       <div className="container-custom">
-        <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-8">
+        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
           
-          {/* Left Side - Barcode */}
+          {/* Left Column - Barcode & Copyright */}
           <div className="flex flex-col items-start">
-            {/* Barcode graphic */}
             <div className="flex items-end h-16 gap-px mb-3">
               {barcodeBars.map((bar, i) => (
                 <div
@@ -44,75 +43,72 @@ const Footer = () => {
               ))}
             </div>
             <p className="text-[10px] font-mono text-muted-foreground">
-              © {new Date().getFullYear()} NAVYA CHOUDHARI
-            </p>
-            <p className="text-[10px] font-mono text-muted-foreground">
-              ALL RIGHTS RESERVED
+              © {new Date().getFullYear()} NAVYA [NACHO]
             </p>
           </div>
 
-          {/* Center - Signature with Social Icons */}
+          {/* Center Column - Contact Data */}
           <div className="flex flex-col items-center">
-            <span className="font-handwritten text-xl text-muted-foreground mb-2">
-              Authorized Signature:
+            <span className="text-[10px] font-mono text-muted-foreground uppercase tracking-widest mb-2">
+              Sent To:
             </span>
-            <div className="relative">
-              {/* Signature line */}
-              <div className="w-48 h-px bg-foreground/50" />
-              {/* Social icons sitting on the line */}
-              <div className="absolute -top-4 left-1/2 -translate-x-1/2 flex items-center gap-4">
-                <a
-                  href="https://www.linkedin.com/in/navyachoudhari"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-foreground hover:text-primary transition-colors"
-                >
-                  <svg className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-                  </svg>
-                </a>
-                <a
-                  href="https://x.com/nachoyaps"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-foreground hover:text-primary transition-colors"
-                >
-                  <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-                  </svg>
-                </a>
-              </div>
+            <a
+              href="mailto:hello@navyachoudhari.com"
+              className="font-mono text-lg md:text-xl font-bold text-foreground hover:text-primary transition-colors"
+            >
+              hello@navyachoudhari.com
+            </a>
+            <div className="flex items-center gap-4 mt-4">
+              <a
+                href="https://www.linkedin.com/in/navyachoudhari"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-foreground hover:text-primary transition-colors"
+              >
+                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                </svg>
+              </a>
+              <a
+                href="https://x.com/nachoyaps"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-foreground hover:text-primary transition-colors"
+              >
+                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                </svg>
+              </a>
             </div>
           </div>
 
-          {/* Right Side - Stamp CTA */}
-          <a
-            href="mailto:hello@navyachoudhari.com"
-            className="group relative"
-          >
-            <div 
-              className="bg-primary text-primary-foreground px-8 py-4 font-black text-xl uppercase tracking-wide
-                         transform rotate-[-4deg] hover:rotate-[-2deg] hover:scale-105 transition-all duration-200
-                         shadow-[4px_4px_0px_0px_rgba(0,0,0,0.2)]
-                         hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,0.25)]
-                         border-2 border-primary/80
-                         relative overflow-hidden"
-              style={{
-                clipPath: "polygon(2% 0%, 100% 3%, 98% 100%, 0% 97%)",
-              }}
+          {/* Right Column - Stamp CTA */}
+          <div className="flex justify-end">
+            <a
+              href="mailto:hello@navyachoudhari.com"
+              className="group relative"
             >
-              {/* Stamp texture overlay */}
-              <div className="absolute inset-0 opacity-20 pointer-events-none"
-                   style={{
-                     backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.5'/%3E%3C/svg%3E")`,
-                   }}
-              />
-              <span className="relative z-10">Hire Nacho</span>
-            </div>
-            
-            {/* Ink splatter effect */}
-            <div className="absolute -bottom-1 -right-1 w-3 h-3 bg-primary/30 rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
-          </a>
+              <div 
+                className="bg-primary text-primary-foreground px-8 py-4 font-black text-xl uppercase tracking-wide
+                           transform rotate-[-4deg] hover:rotate-[-2deg] hover:scale-105 transition-all duration-200
+                           shadow-[4px_4px_0px_0px_rgba(0,0,0,0.2)]
+                           hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,0.25)]
+                           border-2 border-primary/80
+                           relative overflow-hidden"
+                style={{
+                  clipPath: "polygon(2% 0%, 100% 3%, 98% 100%, 0% 97%)",
+                }}
+              >
+                <div className="absolute inset-0 opacity-20 pointer-events-none"
+                     style={{
+                       backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.5'/%3E%3C/svg%3E")`,
+                     }}
+                />
+                <span className="relative z-10">Hire Nacho</span>
+              </div>
+              <div className="absolute -bottom-1 -right-1 w-3 h-3 bg-primary/30 rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
+            </a>
+          </div>
         </div>
       </div>
     </footer>
