@@ -100,7 +100,7 @@ const Footer = () => {
             
             <a
               href="mailto:hello@navyachoudhari.com"
-              className="group relative"
+              className="group relative animate-bounce"
             >
               <div 
                 className="bg-primary text-primary-foreground px-8 py-4 font-black text-xl uppercase tracking-wide
