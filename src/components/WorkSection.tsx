@@ -32,6 +32,7 @@ const receipts = [
 
 const WorkSection = () => {
   const [selectedReceipt, setSelectedReceipt] = useState<typeof receipts[0] | null>(null);
+  const [scannedReceipt, setScannedReceipt] = useState<typeof receipts[0] | null>(null);
 
   return (
     <section id="work" className="section-padding bg-receipts-bg">
@@ -100,11 +101,11 @@ const WorkSection = () => {
               {/* Receipt Footer / Barcode */}
               <div className="mt-6 pt-4 border-t border-dashed border-foreground/20">
                 <div className="flex flex-col items-center gap-2">
-                  {/* Clickable Barcode */}
+                  {/* Clickable Barcode - Quick Scan */}
                   <button 
-                    onClick={() => setSelectedReceipt(receipt)}
+                    onClick={() => setScannedReceipt(receipt)}
                     className="flex gap-[2px] h-8 cursor-pointer hover:opacity-80 transition-opacity group/barcode"
-                    aria-label={`View ${receipt.item} case study`}
+                    aria-label={`Quick scan ${receipt.item}`}
                   >
                     {[...Array(30)].map((_, i) => (
                       <div 
@@ -215,6 +216,80 @@ const WorkSection = () => {
 
               {/* Jagged edge */}
               <div className="receipt-tear" />
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+
+      {/* Quick Scan Modal */}
+      <Dialog open={!!scannedReceipt} onOpenChange={() => setScannedReceipt(null)}>
+        <DialogContent className="max-w-xs p-0 border-0 bg-transparent shadow-none">
+          <VisuallyHidden>
+            <DialogTitle>Quick Scan Result</DialogTitle>
+            <DialogDescription>Quick scan summary of the project</DialogDescription>
+          </VisuallyHidden>
+          {scannedReceipt && (
+            <div className="bg-[#faf9f6] text-foreground font-mono shadow-2xl animate-receipt-print">
+              {/* Header */}
+              <div className="p-4 text-center border-b-2 border-dashed border-foreground/20">
+                <p className="text-xs text-primary font-bold animate-pulse">✓ SCAN SUCCESSFUL</p>
+                <p className="text-[10px] text-muted-foreground mt-1">
+                  ════════════════════
+                </p>
+              </div>
+
+              {/* Quick Stats */}
+              <div className="px-4 py-3 space-y-2">
+                <div className="flex justify-between items-center">
+                  <span className="text-[10px] text-muted-foreground">PROJECT:</span>
+                  <span className="font-bold text-sm">{scannedReceipt.item}</span>
+                </div>
+                <p className="text-[10px] text-muted-foreground text-center">
+                  ----------------
+                </p>
+                <div className="flex justify-between items-center">
+                  <span className="text-[10px] text-muted-foreground">IMPACT:</span>
+                  <span className="font-bold text-primary text-lg">{scannedReceipt.price}</span>
+                </div>
+                <p className="text-[10px] text-muted-foreground text-center">
+                  ----------------
+                </p>
+                <div className="flex justify-between items-center">
+                  <span className="text-[10px] text-muted-foreground">STATUS:</span>
+                  <span className="font-bold text-green-600 text-sm">DELIVERED ✓</span>
+                </div>
+                <div className="flex justify-between items-center">
+                  <span className="text-[10px] text-muted-foreground">VIBES:</span>
+                  <span className="font-bold text-sm">IMMACULATE</span>
+                </div>
+              </div>
+
+              {/* Footer */}
+              <div className="p-4 border-t border-dashed border-foreground/20">
+                <div className="flex flex-col items-center gap-3">
+                  <p className="text-[10px] text-muted-foreground text-center">
+                    Want the full story?
+                  </p>
+                  <div className="flex gap-2">
+                    <DialogClose asChild>
+                      <button 
+                        onClick={() => {
+                          setScannedReceipt(null);
+                          setSelectedReceipt(scannedReceipt);
+                        }}
+                        className="text-[10px] uppercase tracking-widest bg-primary text-primary-foreground px-3 py-1.5 hover:bg-primary/90 transition-colors"
+                      >
+                        FULL RECEIPT →
+                      </button>
+                    </DialogClose>
+                    <DialogClose asChild>
+                      <button className="text-[10px] uppercase tracking-widest border border-dashed border-foreground/30 px-3 py-1.5 hover:border-primary transition-colors">
+                        CLOSE
+                      </button>
+                    </DialogClose>
+                  </div>
+                </div>
+              </div>
             </div>
           )}
         </DialogContent>
