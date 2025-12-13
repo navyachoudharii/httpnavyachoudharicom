@@ -100,7 +100,7 @@ const WorkSection = () => {
 
               {/* Receipt Footer / Barcode */}
               <div className="mt-6 pt-4 border-t border-dashed border-foreground/20">
-                <div className="flex flex-col items-center gap-2">
+                <div className="flex flex-col items-center gap-1">
                   {/* Clickable Barcode - Quick Scan */}
                   <button 
                     onClick={() => setScannedReceipt(receipt)}
@@ -118,6 +118,9 @@ const WorkSection = () => {
                       />
                     ))}
                   </button>
+                  <span className="text-[10px] text-muted-foreground font-mono animate-pulse">
+                    tap to scan ↑
+                  </span>
                   <button 
                     onClick={() => setSelectedReceipt(receipt)}
                     className="group/btn font-mono text-xs bg-primary text-primary-foreground hover:bg-primary/90 transition-all uppercase tracking-wider px-4 py-2 mt-2 flex items-center gap-2"

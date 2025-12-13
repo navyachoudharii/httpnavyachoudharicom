@@ -29,12 +29,12 @@ const ExperienceSection = () => {
           {companies.map((company, index) => (
             <div
               key={`first-${index}`}
-              className="flex-shrink-0 mx-8 md:mx-12"
+              className="flex-shrink-0 mx-4 sm:mx-8 md:mx-12"
             >
               <img
                 src={company.logo}
                 alt={company.name}
-                className="h-12 w-32 object-contain opacity-80 hover:opacity-100 transition-opacity duration-300"
+                className="h-8 sm:h-10 md:h-12 w-20 sm:w-28 md:w-32 object-contain opacity-80 hover:opacity-100 transition-opacity duration-300"
               />
             </div>
           ))}
@@ -42,12 +42,12 @@ const ExperienceSection = () => {
           {companies.map((company, index) => (
             <div
               key={`second-${index}`}
-              className="flex-shrink-0 mx-8 md:mx-12"
+              className="flex-shrink-0 mx-4 sm:mx-8 md:mx-12"
             >
               <img
                 src={company.logo}
                 alt={company.name}
-                className="h-12 w-32 object-contain opacity-80 hover:opacity-100 transition-opacity duration-300"
+                className="h-8 sm:h-10 md:h-12 w-20 sm:w-28 md:w-32 object-contain opacity-80 hover:opacity-100 transition-opacity duration-300"
               />
             </div>
           ))}
