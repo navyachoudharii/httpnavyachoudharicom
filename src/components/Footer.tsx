@@ -83,7 +83,21 @@ const Footer = () => {
           </div>
 
           {/* Right Column - Stamp CTA */}
-          <div className="flex justify-end">
+          <div className="flex items-center justify-end gap-3">
+            {/* Arrow indicator */}
+            <div className="flex items-center gap-1 animate-pulse">
+              <span className="text-xs font-mono text-muted-foreground hidden sm:block">click here</span>
+              <svg 
+                className="w-6 h-6 text-foreground" 
+                viewBox="0 0 24 24" 
+                fill="none" 
+                stroke="currentColor" 
+                strokeWidth="2"
+              >
+                <path d="M5 12h14M12 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            </div>
+            
             <a
               href="mailto:hello@navyachoudhari.com"
               className="group relative"
