@@ -11,7 +11,7 @@ const HeroSection = () => {
       <div className="container-custom w-full">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-4 items-center min-h-[calc(100vh-5rem)]">
           {/* Left Side - Text (50% width) */}
-          <div className="flex flex-col justify-center py-8 lg:py-12 order-2 lg:order-1 lg:pr-4">
+          <div className="flex flex-col justify-center py-8 lg:py-12 order-1 lg:pr-4">
             {/* Small Tag */}
             <div className="inline-flex items-center gap-2 mb-6">
               <span className="w-2 h-2 rounded-full bg-neon animate-pulse" />
@@ -45,7 +45,7 @@ const HeroSection = () => {
           </div>
 
           {/* Right Side - Photo (50% width) */}
-          <div className="relative flex items-center justify-center lg:justify-end order-1 lg:order-2">
+          <div className="relative flex items-center justify-center lg:justify-end order-2">
             <div className="relative w-full max-w-sm lg:max-w-none lg:w-full">
               {/* Photo Container - fills height */}
               <div className="relative aspect-[3/4] w-full overflow-hidden rounded-3xl bg-muted">
