@@ -48,7 +48,7 @@ const Footer = () => {
           </div>
 
           {/* Center Column - Contact Data */}
-          <div className="flex flex-col items-center">
+          <div className="flex flex-col items-center text-center flex-1">
             <span className="text-[10px] font-mono text-muted-foreground uppercase tracking-widest mb-2">
               Sent To:
             </span>
@@ -58,7 +58,7 @@ const Footer = () => {
             >
               hello@navyachoudhari.com
             </a>
-            <div className="flex items-center gap-4 mt-4">
+            <div className="flex items-center justify-center gap-4 mt-4">
               <a
                 href="https://www.linkedin.com/in/navyachoudhari"
                 target="_blank"
