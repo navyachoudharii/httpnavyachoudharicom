@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Dialog, DialogContent, DialogClose } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogClose, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
 import { ArrowRight } from "lucide-react";
 
 const receipts = [
@@ -132,6 +133,10 @@ const WorkSection = () => {
       {/* Case Study Modal */}
       <Dialog open={!!selectedReceipt} onOpenChange={() => setSelectedReceipt(null)}>
         <DialogContent className="receipt-modal max-w-lg max-h-[85vh] overflow-y-auto p-0 border-0 bg-transparent shadow-none">
+          <VisuallyHidden>
+            <DialogTitle>Case Study Details</DialogTitle>
+            <DialogDescription>Detailed breakdown of the project</DialogDescription>
+          </VisuallyHidden>
           {selectedReceipt && (
             <div className="bg-[#faf9f6] text-foreground font-mono shadow-2xl animate-receipt-print">
               {/* Modal Header */}
