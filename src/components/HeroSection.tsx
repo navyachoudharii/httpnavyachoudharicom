@@ -1,11 +1,6 @@
 import { Button } from "@/components/ui/button";
-import navyaPhoto from "@/assets/navya-photo.png";
 
 const HeroSection = () => {
-  const scrollToWork = () => {
-    document.getElementById("work")?.scrollIntoView({ behavior: "smooth" });
-  };
-
   return (
     <section className="min-h-screen flex items-center pt-20 section-padding graph-paper-bg">
       <div className="container-custom w-full">
@@ -34,23 +29,25 @@ const HeroSection = () => {
 
             {/* CTA Button - Pill shaped, black with neon green hover */}
             <div className="flex">
-              <Button 
-                size="lg" 
-                onClick={scrollToWork}
+              <Button
+                asChild
+                size="lg"
                 className="chaos-cta text-base px-10 py-7 font-bold rounded-full"
               >
-                STEAL MY STRATEGY 🤫
+                <a href="mailto:navyachoudhari2@gmail.com">
+                  STEAL MY STRATEGY 🤫
+                </a>
               </Button>
             </div>
           </div>
 
           {/* Right Side - Photo (50% width) */}
           <div className="relative flex items-center justify-center lg:justify-end order-2">
-            <div className="relative w-full max-w-sm lg:max-w-none lg:w-full">
+            <div className="relative w-full max-w-xs md:max-w-sm lg:max-w-md xl:max-w-lg">
               {/* Photo Container - fills height */}
               <div className="relative aspect-[3/4] w-full overflow-hidden rounded-3xl bg-muted">
                 <img
-                  src={navyaPhoto}
+                  src="/NAVYA.jpg.jpeg"
                   alt="Navya Choudhari - Growth Marketer"
                   className="w-full h-full object-cover object-center"
                 />
