@@ -65,10 +65,10 @@ const Footer = () => {
               Sent To:
             </span>
             <a
-              href="mailto:hello@navyachoudhari.com"
+              href="mailto:navyachoudhari2@gmail.com"
               className="font-mono text-lg md:text-xl font-bold text-foreground hover:text-primary transition-colors"
             >
-              hello@navyachoudhari.com
+              navyachoudhari2@gmail.com
             </a>
             <div className="flex items-center justify-center gap-4 mt-4">
               <a
@@ -111,7 +111,7 @@ const Footer = () => {
             </div>
             
             <a
-              href="mailto:hello@navyachoudhari.com"
+              href="mailto:navyachoudhari2@gmail.com"
               className="group relative animate-bounce"
             >
               <div 

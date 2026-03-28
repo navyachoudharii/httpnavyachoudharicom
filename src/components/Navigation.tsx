@@ -5,6 +5,7 @@ import { Menu, X } from "lucide-react";
 const Navigation = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const contactMailto = "mailto:navyachoudhari2@gmail.com";
 
   useEffect(() => {
     const handleScroll = () => {
@@ -60,8 +61,8 @@ const Navigation = () => {
                 {link.name}
               </button>
             ))}
-            <Button size="sm" onClick={() => scrollToSection("#contact")} className="font-semibold">
-              Let's Talk
+            <Button asChild size="sm" className="font-semibold">
+              <a href={contactMailto}>Let's Talk</a>
             </Button>
           </div>
 
@@ -92,11 +93,13 @@ const Navigation = () => {
                 </button>
               ))}
               <div className="px-4 pt-4">
-                <Button
-                  className="w-full font-semibold"
-                  onClick={() => scrollToSection("#contact")}
-                >
-                  Let's Talk
+                <Button asChild className="w-full font-semibold">
+                  <a
+                    href={contactMailto}
+                    onClick={() => setIsMobileMenuOpen(false)}
+                  >
+                    Let's Talk
+                  </a>
                 </Button>
               </div>
             </div>
