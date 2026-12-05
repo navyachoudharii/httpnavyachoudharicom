@@ -21,6 +21,12 @@ import {
   type Job,
   type Project,
 } from "@/data/profile";
+import photoLaptop from "@/assets/photos/laptop.jpg";
+import photoWine from "@/assets/photos/wine.jpg";
+import photoGym from "@/assets/photos/gym.jpg";
+import photoConcert from "@/assets/photos/concert.jpg";
+import photoAwardStage from "@/assets/photos/award-stage.jpg";
+import photoAwardTrophy from "@/assets/photos/award-trophy.jpg";
 
 /* ---------- hooks ---------- */
 
@@ -134,7 +140,9 @@ const LogoWall = () => (
   <ul className="grid grid-cols-5 gap-px border border-border bg-border">
     {allLogos.map((l, i) => (
       <li key={l.name} className="group relative flex aspect-[4/5] flex-col items-center justify-center bg-background px-3">
-        <div className={`w-[62%] ${tilts[i]} transition-transform duration-300 group-hover:-translate-y-1 group-hover:rotate-0 group-hover:scale-110`}>
+        <div
+          className={`w-[62%] ${tilts[i]} transition-transform duration-300 group-hover:-translate-y-1 group-hover:rotate-0 group-hover:scale-110`}
+        >
           <Logo
             src={l.logo}
             alt={l.name}
@@ -156,12 +164,14 @@ const JobRow = ({ job, defaultOpen = false }: { job: Job; defaultOpen?: boolean 
   return (
     <li className="group/row border-t border-border py-7 first:border-t-0 first:pt-2">
       <div className="flex gap-4">
-        <Logo src={job.logo} alt="" className="mt-1 h-10 w-10 shrink-0 self-start grayscale transition duration-300 group-hover/row:grayscale-0" />
+        <Logo
+          src={job.logo}
+          alt=""
+          className="mt-1 h-10 w-10 shrink-0 self-start grayscale transition duration-300 group-hover/row:grayscale-0"
+        />
         <div className="min-w-0 flex-1">
           <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-            <p className="font-display text-[20px] tracking-[-0.01em]">
-              {job.url ? <Ext href={job.url}>{job.company}</Ext> : job.company}
-            </p>
+            <p className="font-display text-[20px] tracking-[-0.01em]">{job.url ? <Ext href={job.url}>{job.company}</Ext> : job.company}</p>
             <p className="mono-caps shrink-0 text-[11px] text-neutral-400">{job.dates}</p>
           </div>
           <p className="mono-caps mt-0.5 text-[11px] text-neutral-500">
@@ -315,6 +325,19 @@ const LoreFile = () => (
   </div>
 );
 
+/* ---------- photos ---------- */
+
+const Polaroid = ({ src, alt, caption, className = "" }: { src: string; alt: string; caption?: string; className?: string }) => (
+  <figure
+    className={`bg-white p-1.5 pb-2 shadow-[0_18px_40px_-22px_rgba(0,0,0,0.55)] ring-1 ring-black/5 transition duration-300 hover:z-10 hover:rotate-0 hover:scale-[1.04] sm:p-2 sm:pb-3 ${className}`}
+  >
+    <img src={src} alt={alt} loading="lazy" className="aspect-[4/5] w-full object-cover" />
+    {caption && (
+      <figcaption className="mono-caps mt-2 text-center text-[9px] leading-tight text-neutral-500 sm:text-[10px]">{caption}</figcaption>
+    )}
+  </figure>
+);
+
 /* ---------- off the clock ---------- */
 
 const LudoCard = () => {
@@ -330,7 +353,11 @@ const LudoCard = () => {
           <p className="font-display text-[30px] font-light leading-none tracking-[-0.03em]">Daily</p>
           <p className="mono-caps mt-2 text-[10.5px] text-neutral-500">Games with Mum &amp; Dad</p>
         </div>
-        <button type="button" onClick={() => setPoked((v) => !v)} className="border border-border p-3 text-left transition hover:border-hot">
+        <button
+          type="button"
+          onClick={() => setPoked((v) => !v)}
+          className="border border-border p-3 text-left transition hover:border-hot"
+        >
           <p className="font-display text-[30px] font-light leading-none tracking-[-0.03em] text-hot">0</p>
           <p className="mono-caps mt-2 text-[10.5px] text-neutral-500">{poked ? "Not even on launch day" : "Days missed (tap)"}</p>
         </button>
@@ -449,60 +476,68 @@ const Index = () => {
         {/* Hero card */}
         <section className="pt-28 sm:pt-36">
           <Reveal>
-            <div className="cell relative mx-auto max-w-[600px] px-6 py-9 sm:px-11 sm:py-12">
-              {/* the chip, crunchable */}
-              <div className="absolute -right-5 -top-8 w-24 rotate-6 sm:-right-12 sm:-top-10 sm:w-32">
-                <NachoChip caption={false} />
-              </div>
+            <div className="flex flex-col items-center gap-10 lg:flex-row lg:items-start lg:justify-center lg:gap-8">
+              <Polaroid
+                src={photoLaptop}
+                alt="Navya Choudhari at her laptop"
+                className="w-56 -rotate-2 sm:w-64 lg:mt-14 lg:w-[260px] lg:shrink-0"
+              />
+              <div className="cell relative w-full max-w-[600px] px-6 py-9 sm:px-11 sm:py-12">
+                {/* the chip, crunchable */}
+                <div className="absolute -right-5 -top-8 w-24 rotate-6 sm:-right-12 sm:-top-10 sm:w-32">
+                  <NachoChip caption={false} />
+                </div>
 
-              <p className="mono-caps mb-8 inline-flex items-center gap-2 text-[10.5px] text-neutral-500">
-                <LiveDot color="bg-emerald-500" /> Currently building Maaya + The Teamify
-              </p>
-              <h1 className="font-display text-[28px] font-light leading-[1.18] tracking-[-0.03em] sm:text-[34px]">
-                <span className="text-neutral-400">Navya Choudhari is a</span>
-                <br />
-                founder and growth operator who{" "}
-                <span className="relative block min-h-[2.4em] sm:min-h-[1.2em]">
-                  <Rotator />
-                </span>
-              </h1>
-
-              <div className="mono-caps mt-8 space-y-5 text-[12px] text-neutral-700">
-                <p>
-                  Friends call her{" "}
-                  <span className="nacho relative cursor-default font-serif text-[16px] normal-case italic text-foreground">
-                    Nacho
-                    <span className="nacho-tip pointer-events-none absolute -top-8 left-1/2 whitespace-nowrap bg-foreground px-2 py-1 font-mono text-[10px] not-italic text-background">
-                      yes, like the chip 🌶️
-                    </span>
-                  </span>
-                  . College dropout turned self-made marketer and content expert. Headed growth at two AI startups. Now vibecoding Maaya, Nepal's first AI dating app, and The Teamify, pickup sports for Bangalore. Also learning tech from her ex.
+                <p className="mono-caps mb-8 inline-flex items-center gap-2 text-[10.5px] text-neutral-500">
+                  <LiveDot color="bg-emerald-500" /> Currently building Maaya + The Teamify
                 </p>
-                <p>She does three things:</p>
-                <ul className="space-y-1.5 pl-1">
-                  <li className="flex gap-3">
-                    <span className="text-hot">•</span> Content that travels: LinkedIn, X, Substack and reels, from zero
-                  </li>
-                  <li className="flex gap-3">
-                    <span className="text-hot">•</span> Sells: cold invites, B2B pipeline, sponsors and creators, in English, Hindi and
-                    Nepali
-                  </li>
-                  <li className="flex gap-3">
-                    <span className="text-hot">•</span> Fills rooms: dev communities, founder dinners, campus tours and summits
-                  </li>
-                </ul>
-              </div>
+                <h1 className="font-display text-[28px] font-light leading-[1.18] tracking-[-0.03em] sm:text-[34px]">
+                  <span className="text-neutral-400">Navya Choudhari is a</span>
+                  <br />
+                  founder and growth operator who{" "}
+                  <span className="relative block min-h-[2.4em] sm:min-h-[1.2em]">
+                    <Rotator />
+                  </span>
+                </h1>
 
-              <div className="mono-caps mt-9 flex flex-wrap gap-x-6 gap-y-2 border-t border-border pt-6 text-[11.5px]">
-                <a href={`mailto:${EMAIL}`} className="link">
-                  Email
-                </a>
-                <a href={TWITTER} target="_blank" rel="noreferrer" className="link">
-                  X / Twitter
-                </a>
-                <a href={LINKEDIN} target="_blank" rel="noreferrer" className="link">
-                  LinkedIn (cringe)
-                </a>
+                <div className="mono-caps mt-8 space-y-5 text-[12px] text-neutral-700">
+                  <p>
+                    Friends call her{" "}
+                    <span className="nacho relative cursor-default font-serif text-[16px] normal-case italic text-foreground">
+                      Nacho
+                      <span className="nacho-tip pointer-events-none absolute -top-8 left-1/2 whitespace-nowrap bg-foreground px-2 py-1 font-mono text-[10px] not-italic text-background">
+                        yes, like the chip 🌶️
+                      </span>
+                    </span>
+                    . College dropout turned self-made marketer and content expert. Headed growth at two AI startups. Now vibecoding Maaya,
+                    Nepal's first AI dating app, and The Teamify, pickup sports for Bangalore. Also learning tech from her ex.
+                  </p>
+                  <p>She does three things:</p>
+                  <ul className="space-y-1.5 pl-1">
+                    <li className="flex gap-3">
+                      <span className="text-hot">•</span> Content that travels: LinkedIn, X, Substack and reels, from zero
+                    </li>
+                    <li className="flex gap-3">
+                      <span className="text-hot">•</span> Sells: cold invites, B2B pipeline, sponsors and creators, in English, Hindi and
+                      Nepali
+                    </li>
+                    <li className="flex gap-3">
+                      <span className="text-hot">•</span> Fills rooms: dev communities, founder dinners, campus tours and summits
+                    </li>
+                  </ul>
+                </div>
+
+                <div className="mono-caps mt-9 flex flex-wrap gap-x-6 gap-y-2 border-t border-border pt-6 text-[11.5px]">
+                  <a href={`mailto:${EMAIL}`} className="link">
+                    Email
+                  </a>
+                  <a href={TWITTER} target="_blank" rel="noreferrer" className="link">
+                    X / Twitter
+                  </a>
+                  <a href={LINKEDIN} target="_blank" rel="noreferrer" className="link">
+                    LinkedIn (cringe)
+                  </a>
+                </div>
               </div>
             </div>
           </Reveal>
@@ -588,6 +623,38 @@ const Index = () => {
           </Reveal>
         </section>
 
+        {/* Award */}
+        <section className="mt-28">
+          <Reveal>
+            <Kicker className="mb-8">The award</Kicker>
+            <div className="grid items-center gap-10 md:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] md:gap-8">
+              <figure className="cell overflow-hidden">
+                <img
+                  src={photoAwardStage}
+                  alt="Navya receiving the Women in Leadership Excellence Award on stage at the GCC Leadership Conclave"
+                  loading="lazy"
+                  className="aspect-[2000/1028] w-full object-cover"
+                />
+                <figcaption className="mono-caps flex items-center justify-between gap-3 border-t border-border px-4 py-2.5 text-[10.5px] text-neutral-500">
+                  <span>On stage · GCC Leadership Conclave</span>
+                  <span className="shrink-0 text-hot">Age 20</span>
+                </figcaption>
+              </figure>
+              <div className="flex flex-col items-center gap-6 text-center">
+                <Polaroid
+                  src={photoAwardTrophy}
+                  alt="Navya holding her trophy"
+                  caption="Her, and the trophy"
+                  className="w-44 rotate-3 sm:w-52"
+                />
+                <p className="font-display text-[20px] font-light leading-snug tracking-[-0.015em]">
+                  <span className="text-neutral-400">Women in Leadership Excellence Award.</span> Bengaluru, at 20.
+                </p>
+              </div>
+            </div>
+          </Reveal>
+        </section>
+
         {/* Flexes */}
         <section className="mt-28">
           <Reveal>
@@ -624,6 +691,11 @@ const Index = () => {
             <div className="grid gap-px border border-border bg-border md:grid-cols-2">
               <LudoCard />
               <GymCard />
+            </div>
+            <div className="mx-auto mt-12 grid max-w-[640px] grid-cols-3 gap-3 sm:gap-8">
+              <Polaroid src={photoWine} alt="Navya raising a glass of wine" caption="Off duty" className="-rotate-3" />
+              <Polaroid src={photoConcert} alt="Navya at a concert" caption="Concert mode" className="mt-4 rotate-2" />
+              <Polaroid src={photoGym} alt="Navya's gym mirror selfie" caption="Gym bro, as promised" className="-rotate-2" />
             </div>
           </Reveal>
         </section>

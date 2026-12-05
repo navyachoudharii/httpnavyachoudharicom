@@ -199,7 +199,7 @@ export const stats = [
 ];
 
 export const flexes = [
-  { big: "20", small: "Age she won the Woman in Leadership Excellence Award from GCC, Bengaluru." },
+  { big: "20", small: "Age she won the Women in Leadership Excellence Award at the GCC Leadership Conclave, Bengaluru." },
   { big: "15", small: "creator deals closed in a single day. Personal best." },
   { big: "$4", small: "CPM. Negotiated, not discounted." },
   { big: "36", small: "iOS builds shipped in 24 days." },
