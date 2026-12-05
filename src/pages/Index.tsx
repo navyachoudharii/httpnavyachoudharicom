@@ -128,10 +128,10 @@ const CountUp = ({ to, render }: { to: number; render: (n: number) => string }) 
 
 /* ---------- sections ---------- */
 
-const tilts = ["-rotate-3", "rotate-2", "-rotate-2", "rotate-3", "-rotate-1", "rotate-2", "-rotate-3", "rotate-1"];
+const tilts = ["-rotate-3", "rotate-2", "-rotate-2", "rotate-3", "-rotate-1", "rotate-2", "-rotate-3", "rotate-1", "rotate-2", "-rotate-2"];
 
 const LogoWall = () => (
-  <ul className="grid grid-cols-4 gap-px border border-border bg-border sm:grid-cols-8">
+  <ul className="grid grid-cols-5 gap-px border border-border bg-border">
     {allLogos.map((l, i) => (
       <li key={l.name} className="group relative flex aspect-[4/5] flex-col items-center justify-center bg-background px-3">
         <div className={`w-[62%] ${tilts[i]} transition-transform duration-300 group-hover:-translate-y-1 group-hover:rotate-0 group-hover:scale-110`}>
@@ -141,7 +141,7 @@ const LogoWall = () => (
             className="w-full shadow-[0_8px_18px_-12px_rgba(0,0,0,0.45)] grayscale transition duration-300 group-hover:grayscale-0"
           />
         </div>
-        <span className="mono-caps absolute bottom-2 left-0 right-0 text-center text-[9.5px] text-neutral-400 transition-colors group-hover:text-hot">
+        <span className="mono-caps absolute bottom-1.5 left-0 right-0 px-1 text-center text-[8.5px] leading-tight sm:bottom-2 sm:truncate sm:text-[9.5px] text-neutral-400 transition-colors group-hover:text-hot">
           <span className="group-hover:hidden">{l.name}</span>
           <span className="hidden group-hover:inline">{l.tag}</span>
         </span>
@@ -219,8 +219,8 @@ const MaayaLive = ({ p }: { p: Project }) => (
     <div className="mono-caps flex items-center justify-between border-b border-border px-4 py-2.5 text-[10.5px] text-neutral-500">
       <span className="inline-flex items-center gap-2">
         <LiveDot />
-        <span className="text-hot">Live</span>
-        <span className="text-neutral-300">|</span> {p.name.toUpperCase()} · since Nov 2026
+        <span className="text-hot">Building</span>
+        <span className="text-neutral-300">|</span> {p.name.toUpperCase()}
       </span>
       <span className="hidden sm:inline">{p.dates}</span>
     </div>
@@ -456,7 +456,7 @@ const Index = () => {
               </div>
 
               <p className="mono-caps mb-8 inline-flex items-center gap-2 text-[10.5px] text-neutral-500">
-                <LiveDot color="bg-emerald-500" /> Currently building Maaya + Sidequest
+                <LiveDot color="bg-emerald-500" /> Currently building Maaya + The Teamify
               </p>
               <h1 className="font-display text-[28px] font-light leading-[1.18] tracking-[-0.03em] sm:text-[34px]">
                 <span className="text-neutral-400">Navya Choudhari is a</span>
@@ -476,7 +476,7 @@ const Index = () => {
                       yes, like the chip 🌶️
                     </span>
                   </span>
-                  . College dropout turned self-made marketer and content expert. Headed growth at two AI startups. Now vibecoding Maaya, Nepal's first AI dating app, and Sidequest, pickup sports for Bangalore. Also learning tech from her ex.
+                  . College dropout turned self-made marketer and content expert. Headed growth at two AI startups. Now vibecoding Maaya, Nepal's first AI dating app, and The Teamify, pickup sports for Bangalore. Also learning tech from her ex.
                 </p>
                 <p>She does three things:</p>
                 <ul className="space-y-1.5 pl-1">
@@ -511,10 +511,10 @@ const Index = () => {
         {/* Ludo board */}
         <section className="mt-24 sm:mt-32">
           <Reveal>
-            <Kicker className="mb-8">Her career, as a Ludo board</Kicker>
+            <Kicker className="mb-8">Her career, as snakes and ladders</Kicker>
             <CareerBoard />
             <p className="mono-caps mx-auto mt-6 max-w-[600px] text-center text-[11.5px] text-neutral-700">
-              1) Start as an intern. <span className="hl">Roll</span> through two AI startups. Land home at Maaya.
+              1) Start as an intern. <span className="hl">Climb</span> the ladders, dodge the snakes. Land home at Maaya.
             </p>
           </Reveal>
         </section>

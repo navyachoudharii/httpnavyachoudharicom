@@ -8,7 +8,8 @@ import logoGrapevine from "@/assets/logos/grapevine.png";
 import logoOtter from "@/assets/logos/otter.png";
 import logoChrist from "@/assets/logos/christ.png";
 import logoDps from "@/assets/logos/dps.png";
-import logoSidequest from "@/assets/logos/sidequest.svg";
+import logoTeamify from "@/assets/logos/teamify.svg";
+import logoBharatLiquid from "@/assets/logos/bharatliquid.svg";
 
 export const EMAIL = "navyachoudhari2@gmail.com";
 export const LINKEDIN = "https://www.linkedin.com/in/navyachoudhari";
@@ -135,18 +136,26 @@ export const projects: Project[] = [
     dates: "Oct 2026 – now",
     blurb: "Nepal's first AI dating app. Self-made, solo, and very much vibecoded. Idea to launch in about a month.",
     chips: ["1 founder, no co-founder", "2,000 on the waitlist", "60% signed up at launch", "4 ticketed events", "₹3L revenue", "36 iOS builds in 24 days", "100% vibecoded"],
-    badge: "Live",
+    badge: "Building",
     url: "https://maayasocials.com",
   },
   {
-    name: "Sidequest",
-    logo: logoSidequest,
+    name: "The Teamify",
+    logo: logoTeamify,
     role: "Founder · building right now",
     dates: "Now",
     blurb: "Pickup sports in Bangalore. Find a game, book your spot, show up and play.",
     chips: ["Bangalore", "Pickup games", "Book one spot", "No team needed"],
     badge: "Building",
-    url: "https://sidequest-sports-virid.vercel.app",
+  },
+  {
+    name: "Bharat Liquid",
+    logo: logoBharatLiquid,
+    role: "Waitlist growth · side project",
+    dates: "Now",
+    blurb: "Global markets, settled in INR. She makes the videos and gets the word out to grow their waitlist.",
+    chips: ["Waitlist growth", "Short-form video", "Awareness"],
+    url: "https://www.bharatliquid.xyz",
   },
   {
     name: "Aydus",
@@ -171,6 +180,7 @@ export const projects: Project[] = [
 /** Logo wall: everything, jobs and projects. */
 export const allLogos = [
   { name: "Maaya", logo: logoMaaya, tag: "Founder" },
+  { name: "The Teamify", logo: logoTeamify, tag: "Founder" },
   { name: "Axionic Labs", logo: logoAxionic, tag: "Head of Growth" },
   { name: "ArmorIQ", logo: logoArmoriq, tag: "Head of Growth" },
   { name: "Aydus", logo: logoAydus, tag: "Creators" },
@@ -178,6 +188,7 @@ export const allLogos = [
   { name: "faff", logo: logoFaff, tag: "Referrals" },
   { name: "Grapevine", logo: logoGrapevine, tag: "Growth" },
   { name: "Otter", logo: logoOtter, tag: "Growth" },
+  { name: "Bharat Liquid", logo: logoBharatLiquid, tag: "Waitlist" },
 ];
 
 export const stats = [
@@ -214,7 +225,7 @@ export const lore: { k: string; v: string }[] = [
   { k: "Gym", v: "Pull-ups and push-ups. Unassisted." },
   { k: "Languages", v: "Sells in English, Hindi and Nepali. Also French." },
   { k: "Schooling", v: "DPS R.K. Puram, Delhi. Then Christ University. Then the real world." },
-  { k: "Status", v: "Building Maaya and Sidequest. Probably also winning at Ludo." },
+  { k: "Status", v: "Building Maaya and The Teamify. Probably also winning at Ludo." },
 ];
 
 /** Places I've spoken. */

@@ -1,37 +1,55 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ChipMark } from "@/components/NachoChip";
 import logoMaaya from "@/assets/logos/maaya.svg";
 import logoAxionic from "@/assets/logos/axionic.png";
 import logoArmoriq from "@/assets/logos/armoriq.png";
+import logoAydus from "@/assets/logos/aydus.png";
 import logoRunable from "@/assets/logos/runable.png";
 import logoFaff from "@/assets/logos/faff.png";
 import logoGrapevine from "@/assets/logos/grapevine.png";
 
 /**
- * Her career as a board game. A token rolls its way from START to HOME (Maaya).
- * Auto-plays until someone grabs the dice.
+ * Her career as snakes and ladders. A token rolls its way from START to HOME (Maaya).
+ * Ladders climb, snakes bite. Auto-plays until someone grabs the dice.
  */
 
-type Square = { label: string; sub?: string; logo?: string; kind?: "start" | "home" | "stop" };
+type Square = {
+  label: string;
+  sub?: string;
+  logo?: string;
+  kind?: "start" | "home" | "stop" | "ladder" | "snake";
+  /** for ladders and snakes: where you end up */
+  to?: number;
+};
 
 const squares: Square[] = [
   { label: "Start", sub: "2025", kind: "start" },
   { label: "Grapevine", sub: "Growth intern", logo: logoGrapevine, kind: "stop" },
+  { label: "Self-taught", sub: "0 marketing degrees", kind: "ladder", to: 11 },
   { label: "+22%", sub: "engagement" },
   { label: "faff", sub: "Referrals", logo: logoFaff, kind: "stop" },
   { label: "Runable", sub: "100 creators / mo", logo: logoRunable, kind: "stop" },
   { label: "ArmorIQ", sub: "Headed growth", logo: logoArmoriq, kind: "stop" },
-  { label: "TiE", sub: "Global Summit" },
   { label: "0 → 25k", sub: "developers" },
+  { label: "300+", sub: "US creators" },
+  { label: "15 in a day", sub: "creator deals", kind: "ladder", to: 18 },
+  { label: "TiE", sub: "Global Summit" },
+  { label: "DevCon", sub: "Events" },
+  { label: "Doomscroll", sub: "Lost on X again", kind: "snake", to: 1 },
   { label: "Axionic", sub: "Headed growth", logo: logoAxionic, kind: "stop" },
   { label: "NYC", sub: "founder dinner" },
+  { label: "Aydus", sub: "594+ creators", logo: logoAydus, kind: "stop" },
+  { label: "LinkedIn", sub: "Cringe. Posted anyway", kind: "snake", to: 10 },
   { label: "Vibecoded", sub: "36 builds, 24 days" },
-  { label: "Launch", sub: "14 Nov 2026" },
   { label: "₹3L", sub: "revenue" },
+  { label: "Lost to Mom", sub: "At Ludo. Rare", kind: "snake", to: 8 },
   { label: "Home", sub: "Maaya", logo: logoMaaya, kind: "home" },
 ];
 
 const LAST = squares.length - 1;
+const jumps = squares.flatMap((sq, from) =>
+  sq.to !== undefined ? [{ from, to: sq.to, kind: sq.kind as "ladder" | "snake" }] : [],
+);
 
 const PIPS: Record<number, number[]> = {
   1: [4],
@@ -53,6 +71,115 @@ function useCols() {
   return cols;
 }
 
+type Pt = { x: number; y: number };
+type Geo = { w: number; h: number; cell: number; centers: Pt[] };
+
+/** Measure each square's centre so the snakes and ladders line up exactly. */
+function useBoardGeometry(cols: number) {
+  const boardRef = useRef<HTMLOListElement>(null);
+  const cellRefs = useRef<(HTMLLIElement | null)[]>([]);
+  const [geo, setGeo] = useState<Geo | null>(null);
+
+  useLayoutEffect(() => {
+    const board = boardRef.current;
+    if (!board) return;
+    const measure = () => {
+      const cells = cellRefs.current;
+      if (!cells[0]) return;
+      setGeo({
+        w: board.clientWidth,
+        h: board.clientHeight,
+        cell: cells[0].offsetWidth,
+        // right of centre, so the labels on the left stay readable
+        centers: cells.map((c) => (c ? { x: c.offsetLeft + c.offsetWidth * 0.7, y: c.offsetTop + c.offsetHeight * 0.48 } : { x: 0, y: 0 })),
+      });
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(board);
+    return () => ro.disconnect();
+  }, [cols]);
+
+  return { boardRef, cellRefs, geo };
+}
+
+const Ladder = ({ a, b, cell }: { a: Pt; b: Pt; cell: number }) => {
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  const len = Math.hypot(dx, dy);
+  const ux = dx / len;
+  const uy = dy / len;
+  const half = cell * 0.1; // half the ladder's width
+  const nx = -uy * half;
+  const ny = ux * half;
+  const rungs = Math.max(3, Math.round(len / (cell * 0.22)));
+  const rail = Math.max(2.5, cell * 0.03);
+  return (
+    <g className="text-neutral-400" strokeLinecap="round">
+      <line x1={a.x + nx} y1={a.y + ny} x2={b.x + nx} y2={b.y + ny} stroke="currentColor" strokeWidth={rail} />
+      <line x1={a.x - nx} y1={a.y - ny} x2={b.x - nx} y2={b.y - ny} stroke="currentColor" strokeWidth={rail} />
+      {Array.from({ length: rungs }).map((_, i) => {
+        const t = (i + 0.5) / rungs;
+        const x = a.x + dx * t;
+        const y = a.y + dy * t;
+        return <line key={i} x1={x + nx} y1={y + ny} x2={x - nx} y2={y - ny} stroke="currentColor" strokeWidth={rail * 0.8} />;
+      })}
+    </g>
+  );
+};
+
+const Snake = ({ head, tail, cell }: { head: Pt; tail: Pt; cell: number }) => {
+  const dx = tail.x - head.x;
+  const dy = tail.y - head.y;
+  const len = Math.hypot(dx, dy);
+  const nx = -dy / len;
+  const ny = dx / len;
+  const amp = cell * 0.14;
+  const waves = Math.max(1.5, len / cell) * 1.1;
+  const N = 48;
+  const pts = Array.from({ length: N + 1 }, (_, i) => {
+    const t = i / N;
+    // calm near the head and the tip of the tail
+    const env = Math.sin(Math.PI * Math.min(1, t * 1.15));
+    const off = amp * env * Math.sin(t * Math.PI * 2 * waves);
+    return `${(head.x + dx * t + nx * off).toFixed(1)},${(head.y + dy * t + ny * off).toFixed(1)}`;
+  });
+  const d = `M${pts.join(" L")}`;
+  const body = Math.max(6, cell * 0.085);
+  const r = body * 0.95;
+  // eyes sit across the head, facing away from the body
+  const fx = -dx / len;
+  const fy = -dy / len;
+  const eye = (side: 1 | -1) => ({
+    cx: head.x + fx * r * 0.35 + nx * side * r * 0.45,
+    cy: head.y + fy * r * 0.35 + ny * side * r * 0.45,
+  });
+  return (
+    <g>
+      <path d={d} fill="none" stroke="hsl(var(--hot))" strokeWidth={body} strokeLinecap="round" strokeLinejoin="round" />
+      <path
+        d={d}
+        fill="none"
+        stroke="#fff"
+        strokeOpacity={0.55}
+        strokeWidth={body * 0.28}
+        strokeDasharray={`${body * 0.5} ${body * 0.9}`}
+        strokeLinecap="round"
+      />
+      <circle cx={head.x} cy={head.y} r={r * 1.25} fill="hsl(var(--hot))" />
+      {([1, -1] as const).map((s) => {
+        const e = eye(s);
+        return (
+          <g key={s}>
+            <circle cx={e.cx} cy={e.cy} r={r * 0.32} fill="#fff" />
+            <circle cx={e.cx + fx * r * 0.08} cy={e.cy + fy * r * 0.08} r={r * 0.16} fill="#111" />
+          </g>
+        );
+      })}
+    </g>
+  );
+};
+
 const Die = ({ face, rolling, onClick }: { face: number; rolling: boolean; onClick: () => void }) => (
   <button
     type="button"
@@ -70,8 +197,11 @@ const Die = ({ face, rolling, onClick }: { face: number; rolling: boolean; onCli
   </button>
 );
 
+const pad = (n: number) => String(n).padStart(2, "0");
+
 const CareerBoard = () => {
   const cols = useCols();
+  const { boardRef, cellRefs, geo } = useBoardGeometry(cols);
   const [pos, setPos] = useState(0);
   const [face, setFace] = useState(1);
   const [rolling, setRolling] = useState(false);
@@ -80,49 +210,70 @@ const CareerBoard = () => {
   const busy = useRef(false);
   const posRef = useRef(0);
   posRef.current = pos;
+  const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
 
-  const roll = useCallback((fromUser: boolean) => {
-    if (busy.current) return;
-    busy.current = true;
-    if (fromUser) setManual(true);
+  useEffect(() => () => timers.current.forEach((t) => clearTimeout(t)), []);
 
-    // already home: reset
-    if (posRef.current >= LAST) {
-      setPos(0);
-      setMsg("Back to the start. Again!");
-      busy.current = false;
+  const land = useCallback((at: number, n: number) => {
+    const sq = squares[at];
+    if (sq.to !== undefined) {
+      const dest = squares[sq.to];
+      const snake = sq.kind === "snake";
+      setMsg(snake ? `Snake! ${sq.label}. Slides back to ${dest.label}.` : `Ladder! ${sq.label}. Climbs to ${dest.label}.`);
+      timers.current.push(
+        setTimeout(() => {
+          setPos(sq.to!);
+          busy.current = false;
+        }, 700),
+      );
       return;
     }
-
-    setRolling(true);
-    let ticks = 0;
-    const spin = setInterval(() => {
-      setFace(1 + Math.floor(Math.random() * 6));
-      if (++ticks < 8) return;
-      clearInterval(spin);
-      // auto mode keeps rolls small so people can read the squares
-      const n = fromUser ? 1 + Math.floor(Math.random() * 6) : 1 + Math.floor(Math.random() * 3);
-      setFace(n);
-      setRolling(false);
-
-      // hop one square at a time
-      const target = Math.min(LAST, posRef.current + n);
-      const hop = setInterval(() => {
-        setPos((p) => {
-          const next = Math.min(target, p + 1);
-          if (next >= target) {
-            clearInterval(hop);
-            const sq = squares[next];
-            if (next === LAST) setMsg("HOME. Now building Maaya.");
-            else if (n === 6) setMsg(`Six! ${sq.label}. Roll again.`);
-            else setMsg(`${sq.label}${sq.sub ? `: ${sq.sub}` : ""}`);
-            busy.current = false;
-          }
-          return next;
-        });
-      }, 170);
-    }, 65);
+    if (at === LAST) setMsg("HOME. Now building Maaya.");
+    else if (n === 6) setMsg(`Six! ${sq.label}. Roll again.`);
+    else setMsg(`${sq.label}${sq.sub ? `: ${sq.sub}` : ""}`);
+    busy.current = false;
   }, []);
+
+  const roll = useCallback(
+    (fromUser: boolean) => {
+      if (busy.current) return;
+      busy.current = true;
+      if (fromUser) setManual(true);
+
+      // already home: reset
+      if (posRef.current >= LAST) {
+        setPos(0);
+        setMsg("Back to the start. Again!");
+        busy.current = false;
+        return;
+      }
+
+      setRolling(true);
+      let ticks = 0;
+      const spin = setInterval(() => {
+        setFace(1 + Math.floor(Math.random() * 6));
+        if (++ticks < 8) return;
+        clearInterval(spin);
+        // auto mode keeps rolls small so people can read the squares
+        const n = fromUser ? 1 + Math.floor(Math.random() * 6) : 1 + Math.floor(Math.random() * 3);
+        setFace(n);
+        setRolling(false);
+
+        // hop one square at a time
+        let cur = posRef.current;
+        const target = Math.min(LAST, cur + n);
+        const hop = setInterval(() => {
+          cur += 1;
+          setPos(cur);
+          if (cur >= target) {
+            clearInterval(hop);
+            land(cur, n);
+          }
+        }, 170);
+      }, 65);
+    },
+    [land],
+  );
 
   // autoplay until someone takes the dice
   useEffect(() => {
@@ -136,71 +287,108 @@ const CareerBoard = () => {
 
   return (
     <div>
-      <ol
-        className="grid gap-1.5 sm:gap-2"
-        style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, gridTemplateRows: `repeat(${rows}, auto)` }}
-      >
-        {squares.map((sq, i) => {
-          const r = Math.floor(i / cols);
-          const c = i % cols;
-          const col = r % 2 === 0 ? c : cols - 1 - c; // snake path
-          const here = i === pos;
-          const passed = i < pos;
-          const isHome = sq.kind === "home";
-          return (
-            <li
-              key={sq.label}
-              style={{ gridRow: r + 1, gridColumn: col + 1 }}
-              className={`relative flex aspect-square flex-col justify-between overflow-hidden rounded-lg border p-2 transition-colors duration-300 sm:p-2.5 ${
-                isHome
-                  ? "border-foreground bg-foreground text-background"
-                  : here
-                    ? "border-hot bg-hot/[0.06]"
-                    : passed
-                      ? "border-border bg-neutral-50"
-                      : "border-border bg-background"
-              }`}
-            >
-              <div className="flex items-start justify-between gap-1">
-                <span className={`font-mono text-[9px] ${isHome ? "text-background/50" : "text-neutral-300"}`}>
-                  {String(i).padStart(2, "0")}
-                </span>
-                {sq.logo && (
-                  <img
-                    src={sq.logo}
-                    alt=""
-                    className={`h-5 w-5 rounded-[22%] object-cover ring-1 ring-black/10 transition sm:h-6 sm:w-6 ${
-                      passed || here || isHome ? "" : "grayscale"
-                    }`}
-                  />
-                )}
-              </div>
-              <div className="min-w-0">
-                <p className="truncate font-display text-[13px] leading-tight tracking-[-0.01em] sm:text-[15px]">{sq.label}</p>
-                {sq.sub && (
-                  <p
-                    className={`hidden truncate font-mono text-[9px] uppercase sm:block ${isHome ? "text-background/60" : "text-neutral-400"}`}
-                  >
-                    {sq.sub}
-                  </p>
-                )}
-              </div>
+      <div className="relative">
+        <ol
+          ref={boardRef}
+          className="grid gap-1.5 sm:gap-2"
+          style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`, gridTemplateRows: `repeat(${rows}, auto)` }}
+        >
+          {squares.map((sq, i) => {
+            const r = Math.floor(i / cols);
+            const c = i % cols;
+            const col = r % 2 === 0 ? c : cols - 1 - c; // snake path
+            const here = i === pos;
+            const passed = i < pos;
+            const isHome = sq.kind === "home";
+            const isSnake = sq.kind === "snake";
+            const isLadder = sq.kind === "ladder";
+            return (
+              <li
+                key={sq.label}
+                ref={(el) => (cellRefs.current[i] = el)}
+                style={{ gridRow: r + 1, gridColumn: col + 1 }}
+                className={`relative flex aspect-square flex-col justify-between overflow-hidden rounded-lg border p-2 transition-colors duration-300 sm:p-2.5 ${
+                  isHome
+                    ? "border-foreground bg-foreground text-background"
+                    : here
+                      ? "border-hot bg-hot/[0.06]"
+                      : isSnake
+                        ? "border-hot/30 bg-hot/[0.04]"
+                        : passed
+                          ? "border-border bg-neutral-50"
+                          : "border-border bg-background"
+                }`}
+              >
+                <div className="flex items-start justify-between gap-1">
+                  <span className={`font-mono text-[9px] ${isHome ? "text-background/50" : "text-neutral-300"}`}>
+                    {pad(i)}
+                    {sq.to !== undefined && (
+                      <span className={`ml-1.5 uppercase ${isSnake ? "text-hot" : "text-neutral-500"}`}>
+                        {isSnake ? "↓" : "↑"}
+                        {pad(sq.to)}
+                      </span>
+                    )}
+                  </span>
+                  {sq.logo && (
+                    <img
+                      src={sq.logo}
+                      alt=""
+                      className={`h-5 w-5 rounded-[22%] object-cover ring-1 ring-black/10 transition sm:h-6 sm:w-6 ${
+                        passed || here || isHome ? "" : "grayscale"
+                      }`}
+                    />
+                  )}
+                </div>
+                <div className="min-w-0">
+                  <p className="truncate font-display text-[13px] leading-tight tracking-[-0.01em] sm:text-[15px]">{sq.label}</p>
+                  {sq.sub && (
+                    <p
+                      className={`hidden truncate font-mono text-[9px] uppercase sm:block ${
+                        isHome ? "text-background/60" : isSnake ? "text-hot/80" : isLadder ? "text-neutral-500" : "text-neutral-400"
+                      }`}
+                    >
+                      {sq.sub}
+                    </p>
+                  )}
+                </div>
 
-              {here && (
-                <span key={pos} className="token-hop pointer-events-none absolute inset-0 flex items-center justify-center">
-                  <ChipMark className="h-8 w-8 drop-shadow-[0_4px_6px_rgba(0,0,0,0.25)] sm:h-10 sm:w-10" />
-                </span>
-              )}
-            </li>
-          );
-        })}
-      </ol>
+                {here && (
+                  <span key={pos} className="token-hop pointer-events-none absolute inset-0 z-20 flex items-center justify-center">
+                    <ChipMark className="h-8 w-8 drop-shadow-[0_4px_6px_rgba(0,0,0,0.25)] sm:h-10 sm:w-10" />
+                  </span>
+                )}
+              </li>
+            );
+          })}
+        </ol>
+
+        {geo && (
+          <svg
+            className="pointer-events-none absolute inset-0 z-10 h-full w-full opacity-80"
+            viewBox={`0 0 ${geo.w} ${geo.h}`}
+            aria-hidden
+          >
+            {jumps
+              .filter((j) => j.kind === "ladder")
+              .map((j) => (
+                <Ladder key={j.from} a={geo.centers[j.from]} b={geo.centers[j.to]} cell={geo.cell} />
+              ))}
+            {jumps
+              .filter((j) => j.kind === "snake")
+              .map((j) => (
+                <Snake key={j.from} head={geo.centers[j.from]} tail={geo.centers[j.to]} cell={geo.cell} />
+              ))}
+          </svg>
+        )}
+      </div>
 
       <div className="mt-5 flex items-center gap-4">
         <Die face={face} rolling={rolling} onClick={() => roll(true)} />
         <div className="min-w-0 font-mono text-[11.5px] uppercase leading-relaxed">
           <p className="truncate text-foreground">{msg}</p>
-          <p className="text-neutral-400">{manual ? "Your turn. Tap the dice." : "Auto-playing. Tap the dice to take over."}</p>
+          <p className="text-neutral-400">
+            {manual ? "Your turn. Tap the dice." : "Auto-playing. Tap the dice to take over."} Ladders climb, snakes bite.
+          </p>
         </div>
       </div>
     </div>
