@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowUpRight, Check, Copy } from "lucide-react";
 import CareerBoard from "@/components/CareerBoard";
 import NachoChip, { ChipMark } from "@/components/NachoChip";
+import ThemeToggle from "@/components/ThemeToggle";
 import {
   EMAIL,
   LINKEDIN,
@@ -137,7 +138,7 @@ const CountUp = ({ to, render }: { to: number; render: (n: number) => string }) 
 const tilts = ["-rotate-3", "rotate-2", "-rotate-2", "rotate-3", "-rotate-1", "rotate-2", "-rotate-3", "rotate-1", "rotate-2", "-rotate-2"];
 
 const LogoWall = () => (
-  <ul className="grid grid-cols-5 gap-px border border-border bg-border">
+  <ul className="pop-cells grid grid-cols-5 gap-px border border-border bg-border">
     {allLogos.map((l, i) => (
       <li key={l.name} className="group relative flex aspect-[4/5] flex-col items-center justify-center bg-background px-3">
         <div
@@ -333,7 +334,7 @@ const Polaroid = ({ src, alt, caption, className = "" }: { src: string; alt: str
   >
     <img src={src} alt={alt} loading="lazy" className="aspect-[4/5] w-full object-cover" />
     {caption && (
-      <figcaption className="mono-caps mt-2 text-center text-[9px] leading-tight text-neutral-500 sm:text-[10px]">{caption}</figcaption>
+      <figcaption className="mono-caps mt-2 text-center text-[9px] leading-tight text-black/50 sm:text-[10px]">{caption}</figcaption>
     )}
   </figure>
 );
@@ -462,13 +463,16 @@ const Index = () => {
               Navya<span className="italic">Choudhari</span>
             </span>
           </a>
-          <nav className="mono-caps hidden gap-6 text-[11px] text-neutral-400 sm:flex">
-            {nav.map((n) => (
-              <a key={n.href} href={n.href} className="transition-colors hover:text-hot">
-                {n.label}
-              </a>
-            ))}
-          </nav>
+          <div className="flex items-center gap-6">
+            <nav className="mono-caps hidden gap-6 text-[11px] text-neutral-400 sm:flex">
+              {nav.map((n) => (
+                <a key={n.href} href={n.href} className="transition-colors hover:text-hot">
+                  {n.label}
+                </a>
+              ))}
+            </nav>
+            <ThemeToggle />
+          </div>
         </div>
       </header>
 
@@ -565,7 +569,7 @@ const Index = () => {
         {/* Numbers */}
         <section className="mt-20">
           <Reveal>
-            <dl className="grid grid-cols-2 gap-px border border-border bg-border sm:grid-cols-4">
+            <dl className="pop-cells grid grid-cols-2 gap-px border border-border bg-border sm:grid-cols-4">
               {stats.map((s) => (
                 <div key={s.label} className="bg-background p-5 sm:p-6">
                   <dt className="font-display text-[44px] font-light leading-none tracking-[-0.04em] tabular-nums sm:text-[52px]">
@@ -610,7 +614,7 @@ const Index = () => {
         <section className="mt-32">
           <Reveal>
             <Kicker className="mb-8">Stages she's been on</Kicker>
-            <ul className="grid grid-cols-2 gap-px border border-border bg-border sm:grid-cols-3">
+            <ul className="pop-cells grid grid-cols-2 gap-px border border-border bg-border sm:grid-cols-3">
               {stages.map((s) => (
                 <li key={s.name} className="group bg-background px-5 py-6 transition-colors hover:bg-foreground">
                   <p className="font-display text-[22px] font-light tracking-[-0.02em] transition-colors group-hover:text-background">
@@ -659,7 +663,7 @@ const Index = () => {
         <section className="mt-28">
           <Reveal>
             <Kicker className="mb-8">Small flexes</Kicker>
-            <ul className="grid grid-cols-1 gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+            <ul className="pop-cells grid grid-cols-1 gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
               {flexes.map((f) => (
                 <li key={f.small} className="group bg-background p-6">
                   <p className="font-display text-[40px] font-light leading-none tracking-[-0.04em] transition-colors duration-300 group-hover:text-hot">

@@ -36,6 +36,84 @@
     --hot: 8 85% 52%;
 
     --radius: 0.25rem;
+
+    /* greys (Tailwind's neutral-*) follow the theme */
+    --n-50: 0 0% 98%;
+    --n-100: 0 0% 96%;
+    --n-200: 0 0% 90%;
+    --n-300: 0 0% 83%;
+    --n-400: 0 0% 64%;
+    --n-500: 0 0% 45%;
+    --n-600: 0 0% 32%;
+    --n-700: 0 0% 25%;
+    --n-800: 0 0% 15%;
+    --n-900: 0 0% 9%;
+    --n-950: 0 0% 4%;
+  }
+
+  .dark {
+    color-scheme: dark;
+    --background: 0 0% 6%;
+    --foreground: 0 0% 94%;
+    --card: 0 0% 8%;
+    --card-foreground: 0 0% 94%;
+    --popover: 0 0% 8%;
+    --popover-foreground: 0 0% 94%;
+    --primary: 0 0% 94%;
+    --primary-foreground: 0 0% 6%;
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 94%;
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 60%;
+    --accent: 0 0% 12%;
+    --accent-foreground: 0 0% 94%;
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
+    --ring: 0 0% 94%;
+    --hot: 8 90% 58%;
+    --n-50: 0 0% 10%;
+    --n-100: 0 0% 13%;
+    --n-200: 0 0% 20%;
+    --n-300: 0 0% 30%;
+    --n-400: 0 0% 50%;
+    --n-500: 0 0% 60%;
+    --n-600: 0 0% 70%;
+    --n-700: 0 0% 78%;
+    --n-800: 0 0% 86%;
+    --n-900: 0 0% 92%;
+    --n-950: 0 0% 96%;
+  }
+
+  .multi {
+    --background: 40 100% 97%;
+    --foreground: 255 50% 14%;
+    --card: 40 100% 97%;
+    --card-foreground: 255 50% 14%;
+    --popover: 40 100% 97%;
+    --popover-foreground: 255 50% 14%;
+    --primary: 255 50% 14%;
+    --primary-foreground: 40 100% 97%;
+    --secondary: 40 70% 91%;
+    --secondary-foreground: 255 50% 14%;
+    --muted: 40 70% 91%;
+    --muted-foreground: 255 18% 45%;
+    --accent: 40 70% 91%;
+    --accent-foreground: 255 50% 14%;
+    --border: 30 45% 82%;
+    --input: 30 45% 82%;
+    --ring: 255 50% 14%;
+    --hot: 330 85% 55%;
+    --n-50: 40 80% 94%;
+    --n-100: 40 70% 91%;
+    --n-200: 255 25% 86%;
+    --n-300: 255 20% 76%;
+    --n-400: 255 16% 58%;
+    --n-500: 255 18% 45%;
+    --n-600: 255 22% 35%;
+    --n-700: 255 28% 27%;
+    --n-800: 255 35% 18%;
+    --n-900: 255 45% 12%;
+    --n-950: 255 50% 8%;
   }
 }
 
@@ -50,6 +128,7 @@
 
   html {
     scroll-behavior: smooth;
+    color-scheme: light;
   }
 
   ::selection {
@@ -86,7 +165,7 @@
   }
 
   .link {
-    @apply text-foreground underline decoration-black/25 underline-offset-[5px] transition-colors hover:decoration-hot hover:text-hot;
+    @apply text-foreground underline decoration-foreground/25 underline-offset-[5px] transition-colors hover:decoration-hot hover:text-hot;
   }
 
   .cell {
@@ -256,6 +335,29 @@
   to {
     visibility: hidden;
   }
+}
+
+/* Multi-colour mode: logos in full colour, and a few grids turn into sweets */
+.multi .grayscale {
+  --tw-grayscale: grayscale(0);
+}
+.multi .pop-cells > :nth-child(5n + 1) {
+  --pop: 340 100% 93%;
+}
+.multi .pop-cells > :nth-child(5n + 2) {
+  --pop: 205 100% 91%;
+}
+.multi .pop-cells > :nth-child(5n + 3) {
+  --pop: 45 100% 85%;
+}
+.multi .pop-cells > :nth-child(5n + 4) {
+  --pop: 145 60% 88%;
+}
+.multi .pop-cells > :nth-child(5n + 5) {
+  --pop: 260 100% 94%;
+}
+.multi .pop-cells > :not(:hover) {
+  background-color: hsl(var(--pop));
 }
 
 @media (prefers-reduced-motion: reduce) {
