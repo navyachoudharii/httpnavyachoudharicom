@@ -135,10 +135,10 @@ const CountUp = ({ to, render }: { to: number; render: (n: number) => string }) 
 
 /* ---------- sections ---------- */
 
-const tilts = ["-rotate-3", "rotate-2", "-rotate-2", "rotate-3", "-rotate-1", "rotate-2", "-rotate-3", "rotate-1", "rotate-2", "-rotate-2"];
+const tilts = ["-rotate-3", "rotate-2", "-rotate-2", "rotate-3", "-rotate-1", "rotate-2", "-rotate-3", "rotate-1", "rotate-2", "-rotate-2", "rotate-1"];
 
 const LogoWall = () => (
-  <ul className="pop-cells grid grid-cols-5 gap-px border border-border bg-border">
+  <ul className="pop-cells grid grid-cols-4 gap-px border border-border bg-border sm:grid-cols-6">
     {allLogos.map((l, i) => (
       <li key={l.name} className="group relative flex aspect-[4/5] flex-col items-center justify-center bg-background px-3">
         <div
@@ -156,6 +156,16 @@ const LogoWall = () => (
         </span>
       </li>
     ))}
+    <li className="group relative flex aspect-[4/5] flex-col items-center justify-center bg-background px-3">
+      <a href="#contact" className="flex w-full flex-col items-center text-center" aria-label="Your company could be next: get in touch">
+        <span className="flex aspect-square w-[62%] items-center justify-center rounded-[22%] border-[1.5px] border-dashed border-neutral-300 font-display text-[26px] font-light text-neutral-400 transition group-hover:rotate-6 group-hover:border-hot group-hover:text-hot">
+          +
+        </span>
+      </a>
+      <span className="mono-caps absolute bottom-1.5 left-0 right-0 px-1 text-center text-[8.5px] leading-tight text-neutral-400 transition-colors group-hover:text-hot sm:bottom-2 sm:text-[9.5px]">
+        You next?
+      </span>
+    </li>
   </ul>
 );
 
@@ -493,7 +503,7 @@ const Index = () => {
                 </div>
 
                 <p className="mono-caps mb-8 inline-flex items-center gap-2 text-[10.5px] text-neutral-500">
-                  <LiveDot color="bg-emerald-500" /> Currently building Maaya + The Teamify
+                  <LiveDot color="bg-emerald-500" /> Junior Head of Growth @ Identity Labs · building Maaya + The Teamify
                 </p>
                 <h1 className="font-display text-[28px] font-light leading-[1.18] tracking-[-0.03em] sm:text-[34px]">
                   <span className="text-neutral-400">Navya Choudhari is a</span>
@@ -513,7 +523,7 @@ const Index = () => {
                         yes, like the chip 🌶️
                       </span>
                     </span>
-                    . College dropout turned self-made marketer and content expert. Headed growth at two AI startups. Now vibecoding Maaya,
+                    . College dropout turned self-made marketer and content expert. Headed growth at two AI startups. Now Junior Head of Growth at Identity Labs, and vibecoding Maaya,
                     Nepal's first AI dating app, and The Teamify, pickup sports for Bangalore. Also learning tech from her ex.
                   </p>
                   <p>She does three things:</p>
@@ -553,7 +563,7 @@ const Index = () => {
             <Kicker className="mb-8">Her career, as snakes and ladders</Kicker>
             <CareerBoard />
             <p className="mono-caps mx-auto mt-6 max-w-[600px] text-center text-[11.5px] text-neutral-700">
-              1) Start as an intern. <span className="hl">Climb</span> the ladders, dodge the snakes. Land home at Maaya.
+              1) Start as an intern. <span className="hl">Climb</span> the ladders, dodge the snakes. Land home at Identity Labs.
             </p>
           </Reveal>
         </section>
@@ -589,7 +599,7 @@ const Index = () => {
               <Heading grey="Jobs." black="Where she headed growth." />
               <ol className="mt-10">
                 {jobs.map((j, i) => (
-                  <JobRow key={j.company} job={j} defaultOpen={i < 2} />
+                  <JobRow key={j.company} job={j} defaultOpen={i < 3} />
                 ))}
               </ol>
             </Reveal>

@@ -1,4 +1,5 @@
 import logoMaaya from "@/assets/logos/maaya.svg";
+import logoIdentityLabs from "@/assets/logos/identitylabs.png";
 import logoAxionic from "@/assets/logos/axionic.png";
 import logoArmoriq from "@/assets/logos/armoriq.png";
 import logoAydus from "@/assets/logos/aydus.png";
@@ -43,6 +44,17 @@ export type Job = {
 };
 
 export const jobs: Job[] = [
+  {
+    company: "Identity Labs",
+    logo: logoIdentityLabs,
+    role: "Junior Head of Growth",
+    where: "London · Bangalore · San Francisco",
+    dates: "Now",
+    headline:
+      "Just joined the consulting firm that engineers virality for the biggest tech companies: algorithm research, analytics software and a forward-deployed growth team.",
+    details: [],
+    url: "https://www.identitylabs.com",
+  },
   {
     company: "Axionic Labs",
     logo: logoAxionic,
@@ -179,6 +191,7 @@ export const projects: Project[] = [
 
 /** Logo wall: everything, jobs and projects. */
 export const allLogos = [
+  { name: "Identity Labs", logo: logoIdentityLabs, tag: "Jr. Head of Growth" },
   { name: "Maaya", logo: logoMaaya, tag: "Founder" },
   { name: "The Teamify", logo: logoTeamify, tag: "Founder" },
   { name: "Axionic Labs", logo: logoAxionic, tag: "Head of Growth" },
@@ -225,7 +238,7 @@ export const lore: { k: string; v: string }[] = [
   { k: "Gym", v: "Pull-ups and push-ups. Unassisted." },
   { k: "Languages", v: "Sells in English, Hindi and Nepali. Also French." },
   { k: "Schooling", v: "DPS R.K. Puram, Delhi. Then Christ University. Then the real world." },
-  { k: "Status", v: "Building Maaya and The Teamify. Probably also winning at Ludo." },
+  { k: "Status", v: "Junior Head of Growth at Identity Labs. Building Maaya and The Teamify on the side. Probably also winning at Ludo." },
 ];
 
 /** Places I've spoken. */
