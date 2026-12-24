@@ -7,6 +7,7 @@
         var t = localStorage.getItem("theme");
         if (!t && window.matchMedia("(prefers-color-scheme: dark)").matches) t = "dark";
         if (t === "dark" || t === "multi") document.documentElement.classList.add(t);
+        document.documentElement.classList.add("js");
       } catch (e) {}
     </script>
     <!-- Google Analytics -->
@@ -31,15 +32,38 @@
     <meta property="og:title" content="Nacho (Navya Choudhari) — Founder &amp; Growth Operator" />
     <meta property="og:description" content="Founder of Maaya and growth operator. I make messy funnels behave and revenue show up." />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://navyachoudhari.com" />
-    <meta property="og:image" content="https://navyachoudhari.com/NAVYA.jpg.jpeg" />
+    <meta property="og:url" content="https://www.navyachoudhari.com/" />
+    <meta property="og:image" content="https://www.navyachoudhari.com/NAVYA.jpg.jpeg" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Nacho (Navya Choudhari) — Founder &amp; Growth Operator" />
     <meta name="twitter:description" content="Founder of Maaya and growth operator. I make messy funnels behave and revenue show up." />
-    <meta name="twitter:image" content="https://navyachoudhari.com/NAVYA.jpg.jpeg" />
+    <meta name="twitter:image" content="https://www.navyachoudhari.com/NAVYA.jpg.jpeg" />
 
-    <link rel="canonical" href="https://navyachoudhari.com" />
+    <link rel="canonical" href="https://www.navyachoudhari.com/" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Navya Choudhari",
+        "alternateName": "Nacho",
+        "url": "https://www.navyachoudhari.com/",
+        "image": "https://www.navyachoudhari.com/NAVYA.jpg.jpeg",
+        "email": "mailto:navyachoudhari2@gmail.com",
+        "jobTitle": "Founder and Growth Operator",
+        "description": "Founder of Maaya and growth operator. Junior Head of Growth at Identity Labs. Based in Bengaluru.",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Bengaluru",
+          "addressCountry": "IN"
+        },
+        "sameAs": [
+          "https://www.linkedin.com/in/navyachoudhari",
+          "https://x.com/nachoyaps"
+        ]
+      }
+    </script>
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">

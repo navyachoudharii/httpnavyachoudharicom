@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+
+const useIsomorphicLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 import { ChipMark } from "@/components/NachoChip";
 import logoIdentityLabs from "@/assets/logos/identitylabs.png";
 import logoMaaya from "@/assets/logos/maaya.svg";
@@ -82,10 +84,11 @@ const PIPS: Record<number, number[]> = {
 };
 
 function useCols() {
-  const get = () => (typeof window === "undefined" ? 7 : window.innerWidth < 640 ? 4 : 7);
-  const [cols, setCols] = useState(get);
+  // 7 columns in the prerendered HTML and on the first client render, then match the viewport.
+  const [cols, setCols] = useState(7);
   useEffect(() => {
-    const on = () => setCols(get());
+    const on = () => setCols(window.innerWidth < 640 ? 4 : 7);
+    on();
     window.addEventListener("resize", on);
     return () => window.removeEventListener("resize", on);
   }, []);
@@ -101,7 +104,7 @@ function useBoardGeometry(cols: number) {
   const cellRefs = useRef<(HTMLLIElement | null)[]>([]);
   const [geo, setGeo] = useState<Geo | null>(null);
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const board = boardRef.current;
     if (!board) return;
     const measure = () => {

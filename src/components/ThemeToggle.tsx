@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Moon, Palette, Sun } from "lucide-react";
 
 /**
@@ -21,7 +21,11 @@ const current = (): Theme => {
 };
 
 const ThemeToggle = ({ className = "" }: { className?: string }) => {
-  const [theme, setTheme] = useState<Theme>(current);
+  // Start from light so server HTML and the first client render match, then sync.
+  const [theme, setTheme] = useState<Theme>("light");
+  useEffect(() => {
+    setTheme(current());
+  }, []);
 
   const pick = (t: Theme) => {
     const c = document.documentElement.classList;
