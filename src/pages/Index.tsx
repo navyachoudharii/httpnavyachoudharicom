@@ -113,7 +113,8 @@ const Rotator = () => {
 
 const CountUp = ({ to, render }: { to: number; render: (n: number) => string }) => {
   const { ref, inView } = useInView<HTMLSpanElement>(0.5);
-  const [n, setN] = useState(0);
+  // Final value in the prerendered HTML so crawlers do not read the stats as zero.
+  const [n, setN] = useState(() => (typeof window === "undefined" ? to : 0));
   useEffect(() => {
     if (!inView) return;
     if (reducedMotion()) {
@@ -130,7 +131,11 @@ const CountUp = ({ to, render }: { to: number; render: (n: number) => string }) 
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
   }, [inView, to]);
-  return <span ref={ref}>{render(n)}</span>;
+  return (
+    <span ref={ref} suppressHydrationWarning>
+      {render(n)}
+    </span>
+  );
 };
 
 /* ---------- sections ---------- */
